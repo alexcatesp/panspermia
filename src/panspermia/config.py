@@ -1,6 +1,6 @@
 """Constantes globales de la especificación (docs/spec.md). Única fuente de números."""
 
-SUBSTRATE_VERSION = "2.10.0"  # major distinto => migrantes rechazados (2.x: química + algas estacionales, ADR-008;
+SUBSTRATE_VERSION = "2.10.1"  # major distinto => migrantes rechazados (2.x: química + algas estacionales, ADR-008;
                              # 2.1: interruptores de la escalera de complejidad en EnvParams, ADR-014;
                              # 2.2: física de la mutación de neuronas elegible, ADR-015;
                              # 2.3: tasas de mutación fijas y CPPN neutral elegibles, ADR-016;
@@ -234,6 +234,16 @@ DEVELOP_BATCH = 64
 # --- Isla ---
 EPOCH_STEPS = 1000
 CHECKPOINT_EVERY = 10
+
+# --- Modelo sombra neutral (apertura, ADR-036; 2.10.1) ---
+# Con NEUTRAL_MODE la supervivencia y la reproducción no dependen del genoma ni de la energía:
+# muerte al azar con riesgo constante y padres al azar entre los adultos, con población objetivo.
+# Apagado (por defecto), idéntico bit a bit a 2.10.0. Se lee al trazar: sustituible por proceso.
+NEUTRAL_MODE = False
+NEUTRAL_DEATH_JUV = 1.0 / 100.0    # riesgo de morir por paso antes de MIN_REPRO_AGE
+NEUTRAL_DEATH_ADULT = 1.0 / 600.0  # riesgo de morir por paso desde MIN_REPRO_AGE (por edad, no por genoma)
+NEUTRAL_POP = 3000                # población objetivo: solo nace quien cabe hasta ella
+RECORD_CLADES = False             # observa: vuelca población por clado y época (clades.jsonl)
 FROZEN_PLASTICITY_TEST_EVERY = 20
 VIDEO_EVERY = 50
 

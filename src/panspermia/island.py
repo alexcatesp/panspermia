@@ -207,6 +207,8 @@ def _births(state: IslandState, key: jax.Array):
     b = min(C.MAX_BIRTHS_PER_STEP, n)
     k = jax.random.split(key, 4)
     by_age = state.env.repro_mode == C.REPRO_MODES["edad"]  # escalera, peldaños 0 y 1
+    if C.NEUTRAL_MODE:  # sombra neutral: cualquier adulto es elegible y el padre no paga
+        by_age = jnp.bool_(True)
     eligible = (state.alive & (by_age | (state.energy >= state.pheno.repro_threshold))
                 & (state.age >= C.MIN_REPRO_AGE))
     if C.REPRO_COST > 0:  # coste fijo por hijo (ADR-023): el padre ha de poder pagarlo
@@ -215,6 +217,9 @@ def _births(state: IslandState, key: jax.Array):
     top, parents = jax.lax.top_k(scores, b)                        # orden aleatorio determinista
     slots = jnp.nonzero(~state.alive, size=b, fill_value=n)[0]
     valid = (top >= 0) & (slots < n)                               # ambos son prefijos
+    if C.NEUTRAL_MODE:  # solo nace quien cabe hasta la población objetivo (sigue siendo un prefijo)
+        room = jnp.maximum(C.NEUTRAL_POP - jnp.sum(state.alive), 0)
+        valid = valid & (jnp.arange(b) < room)
     n_births = jnp.sum(valid).astype(jnp.int32)
 
     def do(state: IslandState):
@@ -345,6 +350,11 @@ def world_step(state: IslandState, _=None, *, plastic: bool = True, births: bool
 
     old = alive0 & (state.age >= state.env.max_age)  # vida fija (escalera, peldaño 0)
     died = alive0 & ((energy <= 0) | old)
+    if C.NEUTRAL_MODE:  # sombra neutral: riesgo constante, sin relación con el genoma ni la energía
+        u = jax.random.uniform(jax.random.fold_in(key, 0x5AD0), alive0.shape)
+        hazard = jnp.where(state.age < C.MIN_REPRO_AGE, C.NEUTRAL_DEATH_JUV, C.NEUTRAL_DEATH_ADULT)
+        died = alive0 & ((u < hazard) | old)
+        energy = jnp.where(alive0, jnp.float32(C.E_INIT), energy)
     age_at_death = state.age
     by_attack = died & ~old & (drained > 0)
     # veneno: sin la toxina ni la pérdida neta por alga tóxica de este paso habría sobrevivido

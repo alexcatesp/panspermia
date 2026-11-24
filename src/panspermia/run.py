@@ -124,6 +124,11 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
         for f in stats_dir.glob("part_*.parquet"):  # partes posteriores al checkpoint
             if int(f.stem.split("_")[1]) > start:
                 f.unlink()
+        if (out / "clades.jsonl").exists():  # descarta lo posterior al checkpoint
+            keep = [ln for ln in (out / "clades.jsonl").read_text(encoding="utf-8").splitlines()
+                    if json.loads(ln)["epoch"] <= start]
+            (out / "clades.jsonl").write_text("".join(ln + "
+" for ln in keep), encoding="utf-8")
         if verbose:
             print(f"reanudando desde la época {start}")
     meta = {
@@ -171,6 +176,11 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
         row.update(metrics.behavior_groups(sample, seed * 1_000_003 + e))
         row.update(activity.update(view["clade"], view["alive"]))
         row["kin_global"] = metrics.simpson(view["clade"], view["alive"])
+        if C.RECORD_CLADES:  # observa: población por clado y época, para la actividad con sombra
+            ids, counts = np.unique(view["clade"][view["alive"]], return_counts=True)
+            with open(out / "clades.jsonl", "a", encoding="utf-8") as fh:
+                fh.write(json.dumps({"epoch": e, "ids": ids.tolist(), "counts": counts.tolist()}) + "
+")
         if len(desc):
             row.update({f"desc_{n}": float(v) for n, v in zip(metrics.DESCRIPTOR_NAMES, desc.mean(0))})
 
