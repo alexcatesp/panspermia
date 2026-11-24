@@ -127,8 +127,7 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
         if (out / "clades.jsonl").exists():  # descarta lo posterior al checkpoint
             keep = [ln for ln in (out / "clades.jsonl").read_text(encoding="utf-8").splitlines()
                     if json.loads(ln)["epoch"] <= start]
-            (out / "clades.jsonl").write_text("".join(ln + "
-" for ln in keep), encoding="utf-8")
+            (out / "clades.jsonl").write_text("".join(ln + "\n" for ln in keep), encoding="utf-8")
         if verbose:
             print(f"reanudando desde la época {start}")
     meta = {
@@ -179,8 +178,7 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
         if C.RECORD_CLADES:  # observa: población por clado y época, para la actividad con sombra
             ids, counts = np.unique(view["clade"][view["alive"]], return_counts=True)
             with open(out / "clades.jsonl", "a", encoding="utf-8") as fh:
-                fh.write(json.dumps({"epoch": e, "ids": ids.tolist(), "counts": counts.tolist()}) + "
-")
+                fh.write(json.dumps({"epoch": e, "ids": ids.tolist(), "counts": counts.tolist()}) + "\n")
         if len(desc):
             row.update({f"desc_{n}": float(v) for n, v in zip(metrics.DESCRIPTOR_NAMES, desc.mean(0))})
 

@@ -43,3 +43,7 @@ def test_neutral_death_is_deterministic(monkeypatch):
     assert out[0] == out[1]
     monkeypatch.undo()
     jax.clear_caches()
+
+
+def test_run_module_imports():
+    import panspermia.run  # noqa: F401  (el volcado de clados vive aquí)
