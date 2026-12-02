@@ -2075,3 +2075,13 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **Decisión del responsable (02-12):** no se publica todavía; Claude diseña, lanza y analiza los experimentos de forma autónoma, con una tabla por prueba y conclusiones al terminar.
 - **Hipótesis:** los cerebros siguen diminutos (2,5–7 ocultas de media en `ap6-quimica`) por el coste de 0,02 por neurona y paso; sin cerebro no hay conducta nueva. Prerregistro en `apertura.md` (parte 9); colas `apertura9_<semilla>.json`, cadena `apertura9.sh` (`setsid nohup`), marca `apertura9_hecho`, análisis `apertura9_regla.py`. Control: `ap6-quimica` s30–s32. ~13 h (3 × ~4,4 h).
 - **Hallazgo de medida:** `novelty_added` está topado en 32 por época (`NOVELTY_MAX_ADD`) y E llega al tope; T/E es por tanto conservador y las conclusiones «sin apertura» se mantienen.
+
+### 22:54 (02-12) · Parte 9: caída de WSL en s30 (época 1.860) y reanudación
+
+- La cadena se paró a las 18:19 (último checkpoint, época 1.860 de s30); WSL respondía con `Wsl/Service/E_UNEXPECTED`. No hay errores de aplicación a esa hora; el servicio «NVIDIA LocalSystem Container» falla en bucle, también a otras horas, así que no se atribuye. Memoria de Windows: 38,8 de 95,9 GB (no fue falta de memoria). Visto a las 22:53; `wsl --shutdown` y relanzada a las 22:54 (log anterior en `apertura9_cadena_1.log`). La reanudación desde checkpoint no se ha verificado bit a bit contra una ejecución sin corte (igual que s32 de la parte 5b).
+
+### 23:35 (02-12) · Parte 9: s30 terminada, s31 extinguida
+
+- **s30** (terminada 23:21): ocultas de media en 1.501–2.000 = 9,04 frente a 2,58 del control (×3,5): sin coste por neurona el cerebro sí crece. Novedad tardía T 9,18 frente a 11,44 del control; T/E 0,29: **sin apertura y sin más novedad** en esta semilla.
+- **s31: extinción** en la época 43 (la población cayó a 1 en las épocas 3 y 39 y la reinyección no prendió; parada a los 20 seguidos bajo 64). Por la regla, se anota y no se reintenta. El control s31 también tocó 0 en la época 2 y se recuperó: el arranque es frágil en este mundo con o sin coste. Consecuencia: los criterios «3/3» ya no pueden cumplirse; s32 se termina para tener el dato.
+- s32 en marcha desde las 23:28.
