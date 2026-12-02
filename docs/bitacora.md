@@ -2062,3 +2062,10 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 
 - `ap6-rico` (ap4 + química + algas tóxicas) se extinguió en las épocas 24–25 en s30–s32; no lo detecté hasta las 22:00 del 26-11 (GPU parada ~36 h; lección: comprobar a los pocos minutos de lanzar una cadena nueva). Regla: no se reintenta. **Firme: no viable.**
 - Decisión del responsable: un canal cada vez. Calibración 150 épocas s30: química viable (1.811 bichos), algas tóxicas extinguen en la época 29 (las tóxicas son la causa). Lanzada **parte 7b `ap6-quimica`** (3 × 2.000 épocas, 22:25).
+
+### 09:50 (02-12) · Apertura, parte 7b (química sola): sin apertura y sin más novedad según la regla
+
+- **Qué:** `ap6-quimica` × semillas 30–32 × 2.000 épocas (cadena `apertura6q.sh`, terminada el 27-11 a las 11:30; analizada el 02-12). Análisis `apertura6q_regla.py`, datos en `runs/fase1d/ap6-quimica`.
+- **Resultado:** T 11,44 · 5,38 · 5,05; T/E 0,36 · 0,17 · 0,19 (se exigía ≥ 0,5 en 3/3): **sin apertura**. Frente a `ap4-ataque-senal` (T 3,46 · 3,89 · 5,54): mediana ×1,38 (> 1,25), pero solo 2/3 pares por encima (se exigían 3/3): **no cumple** «sostiene más novedad».
+- **Incidencia:** s31 y s32 llegaron a población 0 en la época 2 y se reinyectaron (`extinct_at` 2); `ap4-ataque-senal` s31 también, en la época 44. Terminan con 2.819–2.865 bichos.
+- **Conclusión:** firme que no hay apertura con 3 semillas; la química da como mucho un indicio de más novedad (s30), y la parte 6 ya mostró que más novedad no es novedad adaptativa.
