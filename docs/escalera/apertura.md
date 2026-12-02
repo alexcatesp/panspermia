@@ -165,3 +165,14 @@ R/S = 0,045 · 0,072 · 0,079 (R 1,34 · 1,27 · 1,40; S 29,97 · 17,58 · 17,70
 ### Resultado de la parte 7b (02-12-2026, 09:50; la cadena terminó el 27-11 a las 11:30)
 
 T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 5,38 frente a 3,89 de `ap4-ataque-senal` (×1,38), pero T(química) > T(ap4) solo en 2/3 pares: **no cumple** «sostiene más novedad». s31 y s32 se reinyectaron en la época 2.
+
+## Parte 9: pensar gratis (prerregistro, 02-12-2026, 13:40)
+
+**Hipótesis:** los cerebros se quedan diminutos (2,5–7 neuronas ocultas de media en `ap6-quimica` a las 2.000 épocas) porque cada neurona cuesta 0,02 por paso (4 % del basal de 0,5), y sin cerebro no aparecen conductas nuevas. `C_NEURON` nunca se ha variado (auditoría, H4).
+**Mundo:** `ap9-neurona-gratis` = `ap6-quimica` con `C_NEURON` 0 (una sola cosa; sin código nuevo, rama `escalera-p4`, sustrato 2.10.0). Semillas 30–32 × 2.000 épocas; control: `ap6-quimica` s30–s32. Colas `scripts/escalera/apertura9_<semilla>.json`, cadena `apertura9.sh`, marca `apertura9_hecho`, análisis `apertura9_regla.py`.
+**Reglas (fijadas antes de lanzar):**
+- **Manipulación (crece el cerebro):** media de `hidden_mean` en las épocas 1.501–2.000 > 1,5 × la del control en 3/3 pares. Si no se cumple, el coste no era el freno y el resto no se interpreta como efecto del cerebro.
+- **Abierto:** T/E ≥ 0,5 en 3/3 (como en las partes anteriores).
+- **Más novedad (descriptivo):** T(gratis) > T(control) en 3/3 pares y mediana × ≥ 1,25. Por la parte 6, más novedad no implica novedad adaptativa.
+- Una extinción se anota y no se reintenta. Sin cambios de umbral.
+**Nota de medida (02-12):** `novelty_added` está topado en `NOVELTY_MAX_ADD` = 32 por época, y E (épocas 101–300) llega al tope en varios mundos (32,0 exacto en `ap6-quimica` s30 y s31). La E real es mayor, así que T/E sobrestima la novedad tardía relativa: la conclusión «sin apertura» de las partes anteriores es conservadora y se mantiene.

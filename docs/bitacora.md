@@ -2069,3 +2069,9 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **Resultado:** T 11,44 · 5,38 · 5,05; T/E 0,36 · 0,17 · 0,19 (se exigía ≥ 0,5 en 3/3): **sin apertura**. Frente a `ap4-ataque-senal` (T 3,46 · 3,89 · 5,54): mediana ×1,38 (> 1,25), pero solo 2/3 pares por encima (se exigían 3/3): **no cumple** «sostiene más novedad».
 - **Incidencia:** s31 y s32 llegaron a población 0 en la época 2 y se reinyectaron (`extinct_at` 2); `ap4-ataque-senal` s31 también, en la época 44. Terminan con 2.819–2.865 bichos.
 - **Conclusión:** firme que no hay apertura con 3 semillas; la química da como mucho un indicio de más novedad (s30), y la parte 6 ya mostró que más novedad no es novedad adaptativa.
+
+### 13:40 (02-12) · Apertura, parte 9 lanzada: pensar gratis (`C_NEURON` 0)
+
+- **Decisión del responsable (02-12):** no se publica todavía; Claude diseña, lanza y analiza los experimentos de forma autónoma, con una tabla por prueba y conclusiones al terminar.
+- **Hipótesis:** los cerebros siguen diminutos (2,5–7 ocultas de media en `ap6-quimica`) por el coste de 0,02 por neurona y paso; sin cerebro no hay conducta nueva. Prerregistro en `apertura.md` (parte 9); colas `apertura9_<semilla>.json`, cadena `apertura9.sh` (`setsid nohup`), marca `apertura9_hecho`, análisis `apertura9_regla.py`. Control: `ap6-quimica` s30–s32. ~13 h (3 × ~4,4 h).
+- **Hallazgo de medida:** `novelty_added` está topado en 32 por época (`NOVELTY_MAX_ADD`) y E llega al tope; T/E es por tanto conservador y las conclusiones «sin apertura» se mantienen.
