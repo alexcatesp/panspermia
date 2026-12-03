@@ -1275,6 +1275,35 @@
      "condicion": "ap4-ataque-senal"
   },
   {
+   "id": "apertura9",
+   "padre": "apertura4",
+   "titulo": "Apertura, parte 9: pensar gratis",
+   "corto": "+ neurona gratis",
+   "estado": "indicio",
+   "resultado": "◐",
+   "anade": "a ap6-quimica (depredación + señales + química), coste por neurona 0 (C_NEURON 0)",
+   "texto": "02–03-12-2026, ap9-neurona-gratis × semillas 30–32 × 2.000 épocas. s31 se extinguió en la época 43. El cerebro crece ×3,5 y ×3,2 sobre el control (2/2 pares válidos). Sin apertura por la regla: s30 T/E 0,29; s32 0,80 por un pulso de novedad en las épocas 1.501–1.750 que ya baja. Más novedad 1/2 pares. Indicio: con cerebros grandes la novedad llega en oleadas. Diagnóstico: los nacimientos están en el tope del motor (32 por paso) desde la época ~250; la comida sobra y reproducirse es una lotería.",
+   "ref": "docs/escalera/apertura.md",
+   "recurso": "GPU",
+   "cola": "apertura9_30.json",
+   "condicion": "ap9-neurona-gratis"
+  },
+  {
+   "id": "apertura10",
+   "padre": "apertura9",
+   "titulo": "Apertura, parte 10: comida escasa",
+   "corto": "+ menos comida",
+   "estado": "auto",
+   "resultado": null,
+   "anade": "a ap9-neurona-gratis, menos comida (k_mean ½ o 70 %, elegido por calibración) para que reproducirse dependa de comer y no del tope del motor",
+   "texto": "Lanzada el 03-12-2026 a las 04:05: calibración (s30 × 150 épocas, dos niveles) y 3 × 2.000 épocas del nivel elegido. Reglas en apertura.md: manipulación (nacimientos < 28.800 por época en 3/3), abierto (T/E ≥ 0,5 en 3/3), más novedad que el padre en todos los pares válidos.",
+   "ref": "docs/escalera/apertura.md",
+   "recurso": "GPU",
+   "principal": true,
+   "cola": "apertura10cal.json",
+   "condicion": "ap10-escaso"
+  },
+  {
    "id": "trazas",
    "padre": "P5d",
    "titulo": "Trazas de elegibilidad (plan B 1)",

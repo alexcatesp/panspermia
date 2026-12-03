@@ -15,8 +15,10 @@ for run in ('ap9-neurona-gratis','ap6-quimica'):
         res[(run,s)]=dict(H=H,E=E,T=T,TE=T/E,ext=json.load(open(f'{R}{run}/s{s}/result.json')).get('extinct_at'))
         print(run,s,{k:(round(x,3) if isinstance(x,float) else x) for k,x in res[(run,s)].items()})
 r=[res.get(('ap9-neurona-gratis',s)) for s in (30,31,32)]; b=[res.get(('ap6-quimica',s)) for s in (30,31,32)]
-if all(r):
-    print('abierto (T/E>=0,5 en 3/3):',all(x['TE']>=0.5 for x in r))
-    mr=np.median([x['T'] for x in r]); mb=np.median([x['T'] for x in b])
-    print('mediana T gratis',round(mr,2),'control',round(mb,2),'cociente',round(mr/mb,2),'gratis>control en',sum(x['T']>y['T'] for x,y in zip(r,b)),'/3')
-    print('cerebro >1,5x control en',sum(x['H']>1.5*y['H'] for x,y in zip(r,b)),'/3', [round(x['H']/y['H'],2) for x,y in zip(r,b)])
+# Un mundo extinguido (T sin datos) cuenta como fallo en los criterios 3/3 (regla prerregistrada: no se reintenta).
+ok=lambda x: x is not None and np.isfinite(x['T'])
+print('abierto (T/E>=0,5 en 3/3):',all(ok(x) and x['TE']>=0.5 for x in r))
+p=[(x,y) for x,y in zip(r,b) if ok(x) and ok(y)]
+mr=np.median([x['T'] for x,_ in p]); mb=np.median([y['T'] for _,y in p])
+print('pares válidos',len(p),'· mediana T gratis',round(mr,2),'control',round(mb,2),'cociente',round(mr/mb,2),'gratis>control en',sum(x['T']>y['T'] for x,y in p),'/3')
+print('cerebro >1,5x control en',sum(x['H']>1.5*y['H'] for x,y in p),'/3', [round(x['H']/y['H'],2) for x,y in p])

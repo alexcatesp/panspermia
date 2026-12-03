@@ -58,3 +58,7 @@ Criterio: una idea biológica (veneno, cambio ambiental, depredación) no se des
 | VA de población (gemelo congelado de toda la población) como medida primaria del aprendizaje | Descartado como primaria (24-10) | La sonda mixta, con media población congelada en el mismo mundo, muestra aprendizaje individual en los 20 mundos de P3 y P4 con plasticidad (+15 a +166 %; nulo −2,6 a +3,0 %), con VA de población ≈ 0 o negativo. El VA mide el efecto ecológico del aprendizaje, no el aprendizaje | Se mantiene como secundaria (efecto en la población) | bitácora 23/24-10, `diseno.md` v1.9 |
 
 **Apertura parte 7 / 7b (mundo rico):** `ap6-rico` (química + algas tóxicas) descartado por inviable (extinción 3/3, 25-11); `ap6-quimica` **negativo** (27-11): T/E 0,17–0,36, sin apertura; no sostiene más novedad según la regla (2/3 pares).
+
+**Apertura parte 9 (pensar gratis, `C_NEURON` 0):** **negativo por la regla** (03-12): s31 extinguida; el cerebro crece ×3,5 y ×3,2; T/E 0,29 y 0,80 (pulso que ya baja); más novedad 1/2. Indicio: oleadas de novedad con cerebros grandes. Reabrir el coste por neurona si un mundo con apertura muestra el cerebro como límite.
+
+**Apertura parte 10 (comida escasa):** en curso (03-12, 04:05): los nacimientos están en el tope del motor en todos los mundos de la medida; se prueba si con menos comida, cuando reproducirse depende de comer, la novedad se sostiene.

@@ -176,3 +176,29 @@ T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 
 - **Más novedad (descriptivo):** T(gratis) > T(control) en 3/3 pares y mediana × ≥ 1,25. Por la parte 6, más novedad no implica novedad adaptativa.
 - Una extinción se anota y no se reintenta. Sin cambios de umbral.
 **Nota de medida (02-12):** `novelty_added` está topado en `NOVELTY_MAX_ADD` = 32 por época, y E (épocas 101–300) llega al tope en varios mundos (32,0 exacto en `ap6-quimica` s30 y s31). La E real es mayor, así que T/E sobrestima la novedad tardía relativa: la conclusión «sin apertura» de las partes anteriores es conservadora y se mantiene.
+
+### Resultado de la parte 9 (03-12-2026, 04:05)
+
+| Semilla | Ocultas 1.501–2.000 (control) | T (control) | T/E |
+|---|---|---|---|
+| s30 | 9,04 (2,58) ×3,5 | 9,18 (11,44) | 0,29 |
+| s31 | extinguida en la época 43 (no se reintenta) | — | — |
+| s32 | 7,86 (2,45) ×3,2 | 25,58 (5,05) | 0,80 |
+
+- **Manipulación:** el cerebro crece >1,5× en los 2 pares válidos (×3,5 y ×3,2), pero no en 3/3 por la extinción: **no se cumple** formalmente; descriptivamente, el coste por neurona sí frenaba el cerebro.
+- **Abierto:** no (s31 extinguida; s30 0,29). s32 es el primer mundo con T/E ≥ 0,5 de toda la medida (0,80), pero por un **pulso** de novedad en las épocas 1.501–1.750 (28,5 de media, casi el tope) que ya baja en 1.751–2.000 (22,6). s30 tuvo el pulso antes (al tope hasta la época 1.000) y después decayó. La novedad llega en oleadas, no sostenida.
+- **Más novedad:** 1/2 pares (mediana ×2,1): **no se cumple**.
+- **Hallazgo lateral (diagnóstico, 03-12):** en todos estos mundos (`ap6-quimica`, `ap9`) los nacimientos están en el tope del motor (`MAX_BIRTHS_PER_STEP` = 32 por paso, 32.000 por época) desde la época ~250. Con la comida de sobra, reproducirse es una lotería entre los que tienen energía, no una consecuencia de comer mejor que el vecino; el tamaño de la población lo fija el tope (N ≈ 32 × vida media).
+- **Conclusión:** negativo por la regla; indicio de que, con cerebros grandes, la novedad llega en oleadas más largas. Sigue la parte 10.
+
+## Parte 10: comida escasa (prerregistro, 03-12-2026, 04:05)
+
+**Hipótesis:** en los mundos de la medida la comida sobra, la reproducción la limita el tope del motor (lotería) y no la competencia por comer; la selección solo poda. Si la reproducción depende de comer, la competencia sostiene la innovación.
+**Mundo:** `ap10-escaso` = `ap9-neurona-gratis` (padre) con menos comida (`k_mean`; una sola cosa, sin código nuevo, rama `escalera-p4`, sustrato 2.10.0). Padre y no `ap6-quimica` porque sin coste por neurona el cerebro puede crecer si compensa.
+**Calibración:** `k_mean` 4,343 (½) y 6,080 (70 %), s30 × 150 épocas (`apertura10cal.json`). Se elige el nivel con menos comida que sea viable (sin extinción y población mínima ≥ 64 en las épocas 101–150) y en el que el tope no ate (nacimientos medios < 28.800 por época en 101–150); lo aplica `apertura10_elige.py`, que escribe `apertura10_<semilla>.json`. Si ninguno vale, marca `apertura10_sin_nivel` y no se lanza.
+**Mundos:** semillas 30–32 × 2.000 épocas. Cadena `scripts/escalera/apertura10.sh`; marcas `apertura10cal_hecho` y `apertura10_hecho`; análisis `apertura10_regla.py`.
+**Reglas (fijadas antes de lanzar):**
+- **Manipulación:** nacimientos medios en 1.501–2.000 < 28.800 por época en 3/3. Si no, el tope sigue atando y el resto no se interpreta como efecto de la escasez.
+- **Abierto:** T/E ≥ 0,5 en 3/3.
+- **Más novedad (descriptivo):** T(escaso) > T(padre) en todos los pares válidos (el padre s31 se extinguió: 2 pares) y mediana × ≥ 1,25.
+- Una extinción se anota y no se reintenta. Sin cambios de umbral.

@@ -2085,3 +2085,10 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **s30** (terminada 23:21): ocultas de media en 1.501–2.000 = 9,04 frente a 2,58 del control (×3,5): sin coste por neurona el cerebro sí crece. Novedad tardía T 9,18 frente a 11,44 del control; T/E 0,29: **sin apertura y sin más novedad** en esta semilla.
 - **s31: extinción** en la época 43 (la población cayó a 1 en las épocas 3 y 39 y la reinyección no prendió; parada a los 20 seguidos bajo 64). Por la regla, se anota y no se reintenta. El control s31 también tocó 0 en la época 2 y se recuperó: el arranque es frágil en este mundo con o sin coste. Consecuencia: los criterios «3/3» ya no pueden cumplirse; s32 se termina para tener el dato.
 - s32 en marcha desde las 23:28.
+
+### 04:05 (03-12) · Parte 9 terminada: negativa por la regla, con oleadas de novedad; hallazgo del tope de nacimientos
+
+- **s32** terminó a las 04:01 (población final 2.602; tocó 0 en la época 2 y se recuperó). Ocultas 7,86 frente a 2,45 (×3,2); T 25,58 frente a 5,05; **T/E 0,80**, el primero ≥ 0,5 de toda la medida, pero por un pulso en las épocas 1.501–1.750 (28,5 de media) que ya baja en 1.751–2.000 (22,6). s30 tuvo su pulso antes (al tope hasta la época 1.000) y luego decayó a 8,8.
+- **Regla** (`apertura9_regla.py`, ahora tolera el mundo extinguido): manipulación 2/2 pares válidos (×3,5 y ×3,2; no 3/3 por la extinción de s31), abierto **no**, más novedad 1/2 (mediana ×2,1). **Negativo**; indicio: con cerebros grandes, la novedad llega en oleadas más largas.
+- **Diagnóstico (solo observa):** los nacimientos están en el tope del motor (32 por paso = 32.000 por época) desde la época ~250 en `ap6-quimica` y `ap9`. La comida sobra: reproducirse es una lotería entre los que tienen energía (`island._births`, `top_k` al azar) y la población la fija el tope. Hipótesis de la parte 10.
+- **Parte 10 lanzada a las 04:05:** `ap10-escaso` = `ap9` con menos comida. Calibración (½ y 70 %, s30 × 150 épocas) y elección automática por regla, después 3 × 2.000 épocas. Prerregistro en `apertura.md`; cadena `apertura10.sh`.
