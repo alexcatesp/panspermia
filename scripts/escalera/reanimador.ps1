@@ -1,0 +1,26 @@
+# Reanimador de cadenas (03-12-2026): WSL se cae con Wsl/Service/E_UNEXPECTED en las cadenas largas (02-12, 18:19;
+# 03-12, ~14:15 y ~15:37). Cada 5 min mira los logs; si ninguno cambia en 25 min y la cadena no ha terminado,
+# comprueba WSL: si no responde, wsl --shutdown; en ambos casos relanza la cadena (idempotente) con setsid nohup.
+# Uso: powershell -File reanimador.ps1 -Cadena apertura10b -Logs apertura10_mundos.log,ap10_pausa_diag.log -Fin ap10_s30_hecho,ap10_diag_no
+param([string]$Cadena, [string[]]$Logs, [string[]]$Fin, [int]$MaxMin = 25)
+$R = 'D:\Development\panspermia\runs\fase1d'
+$bit = Join-Path $R 'reanimador.log'
+function Write-Bit($t) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm') $t" | Out-File -Append -Encoding utf8 $bit }
+Write-Bit "inicio: cadena $Cadena"
+while ($true) {
+  if ($Fin | Where-Object { Test-Path (Join-Path $R $_) }) { Write-Bit "fin de $Cadena"; break }
+  $t = $Logs | ForEach-Object { $p = Join-Path $R $_; if (Test-Path $p) { (Get-Item $p).LastWriteTime } } | Sort-Object -Descending | Select-Object -First 1
+  if ($t -and ((Get-Date) - $t).TotalMinutes -gt $MaxMin) {
+    $vivo = $false
+    try { $o = wsl -d Ubuntu-24.04 -- bash -lc "pgrep -f 'experiment|$Cadena' | head -1"; $vivo = ($LASTEXITCODE -eq 0) -and $o } catch {}
+    if (-not $vivo) {
+      Write-Bit "log parado desde $t; WSL o cadena caídos: reinicio"
+      wsl --shutdown; Start-Sleep -Seconds 10
+      $cmd = "cd /mnt/d/Development/panspermia/runs/fase1d && setsid nohup bash -l /mnt/d/Development/panspermia/scripts/escalera/$Cadena.sh >> ${Cadena}_cadena.log 2>&1 < /dev/null &"
+      wsl -d Ubuntu-24.04 -- bash -lc $cmd
+      Write-Bit "relanzada $Cadena"
+      Start-Sleep -Seconds 600
+    }
+  }
+  Start-Sleep -Seconds 300
+}

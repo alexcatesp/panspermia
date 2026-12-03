@@ -204,3 +204,5 @@ T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 
 - Una extinción se anota y no se reintenta. Sin cambios de umbral.
 
 **Calibración (03-12, 04:32):** ½ comida se extingue en la época 7; 70 % viable (2.422 bichos; nacimientos 23.858 por época en 101–150, < 28.800). Elegido `k_mean` 6,080. Mundos lanzados a las 04:32.
+
+**Pausa de capacidad (03-12):** s30 pausada en la época 1.400 por `patch_gain` 0,219 (42 % frente a 20 %). Diagnóstico con 512 bichos y 4 sorteos (`ap10_pausa_diag.py`; se confirma si la media ≥ 0,10 y los 4 > 0); si confirma, revisión solo para s30 (mancha a 0,4) y reanudación (decisión del responsable). La regla de la parte 10 se aplica cuando s30 llegue a 2.000 épocas; si queda en pausa, se analiza con s31 y s32 y la pausa se anota como resultado.
