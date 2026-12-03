@@ -202,3 +202,5 @@ T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 
 - **Abierto:** T/E ≥ 0,5 en 3/3.
 - **Más novedad (descriptivo):** T(escaso) > T(padre) en todos los pares válidos (el padre s31 se extinguió: 2 pares) y mediana × ≥ 1,25.
 - Una extinción se anota y no se reintenta. Sin cambios de umbral.
+
+**Calibración (03-12, 04:32):** ½ comida se extingue en la época 7; 70 % viable (2.422 bichos; nacimientos 23.858 por época en 101–150, < 28.800). Elegido `k_mean` 6,080. Mundos lanzados a las 04:32.

@@ -2092,3 +2092,8 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **Regla** (`apertura9_regla.py`, ahora tolera el mundo extinguido): manipulación 2/2 pares válidos (×3,5 y ×3,2; no 3/3 por la extinción de s31), abierto **no**, más novedad 1/2 (mediana ×2,1). **Negativo**; indicio: con cerebros grandes, la novedad llega en oleadas más largas.
 - **Diagnóstico (solo observa):** los nacimientos están en el tope del motor (32 por paso = 32.000 por época) desde la época ~250 en `ap6-quimica` y `ap9`. La comida sobra: reproducirse es una lotería entre los que tienen energía (`island._births`, `top_k` al azar) y la población la fija el tope. Hipótesis de la parte 10.
 - **Parte 10 lanzada a las 04:05:** `ap10-escaso` = `ap9` con menos comida. Calibración (½ y 70 %, s30 × 150 épocas) y elección automática por regla, después 3 × 2.000 épocas. Prerregistro en `apertura.md`; cadena `apertura10.sh`.
+
+### 04:33 (03-12) · Parte 10: calibración hecha, se elige el 70 % de comida
+
+- **Calibración** (s30 × 150 épocas): con la mitad de comida (`k_mean` 4,343) el mundo se extingue en la época 7 (parado a las 04:12); con el 70 % (`k_mean` 6,080) es viable (2.422 bichos al final) y los nacimientos medios en 101–150 son 23.858 por época, por debajo del corte de 28.800: **el tope deja de atar**. La regla elige el 70 %.
+- **Incidencia:** `apertura10_elige.py` falló al imprimir el nivel extinguido (NaN); corregido sin cambiar la regla y relanzada la cadena a las 04:32 (la calibración no se repite: `sweep` salta los mundos hechos; log anterior en `apertura10_cadena_cal.log`). `ap10-escaso` s30 en marcha.

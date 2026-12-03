@@ -21,7 +21,7 @@ for spec in sorted(cal, key=lambda s: s['env']['k_mean']):
     e, b, p = map(np.array, (e, b, p)); k = (e > 100) & (e <= 150)
     viable = 'final_population' in res and not res.get('stopped_extinct') and k.any() and p[k].min() >= 64
     nac = float(b[k].mean()) if k.any() else float('nan')
-    print(spec['name'], 'k_mean', spec['env']['k_mean'], 'viable', bool(viable), 'nacimientos 101-150', round(nac),
+    print(spec['name'], 'k_mean', spec['env']['k_mean'], 'viable', bool(viable), 'nacimientos 101-150', nac if nac != nac else round(nac),
           'ata' if nac >= TOPE else 'no ata', 'pob final', res.get('final_population'))
     if viable and nac < TOPE and elegido is None:
         elegido = spec

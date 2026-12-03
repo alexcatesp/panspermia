@@ -1,0 +1,29 @@
+[
+ {
+  "name": "ap10-escaso",
+  "node": "fase1d-w0",
+  "seeds": [
+   31
+  ],
+  "epochs": 2000,
+  "n_max": 4096,
+  "n_init": 512,
+  "block": "APERTURA10",
+  "description": "Apertura, parte 10: ap9-neurona-gratis con k_mean 6.08 (la reproducción depende de comer)",
+  "env": {
+   "attack_on": 1,
+   "chem_on": 1,
+   "signal_on": 1,
+   "seasonal": 0,
+   "repro_mode": "energia",
+   "drift": 0.0,
+   "k_mean": 6.08
+  },
+  "config": {
+   "K_CUT": 1.5,
+   "FOOD_JUMP_PERIOD": 1000,
+   "FOOD_JUMP_DIST": 64.0,
+   "C_NEURON": 0.0
+  }
+ }
+]
