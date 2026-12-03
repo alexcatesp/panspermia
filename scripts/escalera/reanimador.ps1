@@ -3,10 +3,13 @@
 # comprueba WSL: si no responde, wsl --shutdown; en ambos casos relanza la cadena (idempotente) con setsid nohup.
 # Uso: powershell -File reanimador.ps1 -Cadena apertura10b -Logs apertura10_mundos.log,ap10_pausa_diag.log -Fin ap10_s30_hecho,ap10_diag_no
 param([string]$Cadena, [string[]]$Logs, [string[]]$Fin, [int]$MaxMin = 25)
+# Con -File, «a,b» llega como UNA cadena, no como lista (fallo del 03-12: el reanimador no vio la caída de las 18:49).
+$Logs = $Logs | ForEach-Object { $_ -split ',' } | Where-Object { $_ }
+$Fin = $Fin | ForEach-Object { $_ -split ',' } | Where-Object { $_ }
 $R = 'D:\Development\panspermia\runs\fase1d'
 $bit = Join-Path $R 'reanimador.log'
 function Write-Bit($t) { "$(Get-Date -Format 'yyyy-MM-dd HH:mm') $t" | Out-File -Append -Encoding utf8 $bit }
-Write-Bit "inicio: cadena $Cadena"
+Write-Bit "inicio: cadena $Cadena; logs $($Logs -join ' | '); fin $($Fin -join ' | ')"
 while ($true) {
   if ($Fin | Where-Object { Test-Path (Join-Path $R $_) }) { Write-Bit "fin de $Cadena"; break }
   $t = $Logs | ForEach-Object { $p = Join-Path $R $_; if (Test-Path $p) { (Get-Item $p).LastWriteTime } } | Sort-Object -Descending | Select-Object -First 1
