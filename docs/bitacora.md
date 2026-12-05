@@ -2119,7 +2119,7 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **Fallo 2 (comprobación de vida):** `pgrep -f 'experiment|<cadena>'` dentro de `bash -lc` encontraba a su propio bash padre, así que la cadena parecía viva siempre y tras un relanzamiento fallido el reanimador no volvía a actuar. Arreglo: `wsl --exec pgrep -f "experiment run|escalera/<cadena>.sh"` (probado: devuelve 1 si no hay nada).
 - Reanimador corregido en marcha desde las 11:44. Previsión: s32 hacia las 12:00, diagnóstico de la pausa de s30 hacia las 12:30 y, si confirma, s30 hacia las 15:00.
 
-### 12:40 (05-12) · Parte 10: s32 terminada; el diagnóstico confirma la ventaja de s30 y se reanuda con la firma autorizada
+### 12:34 (05-12) · Parte 10: s32 terminada; el diagnóstico confirma la ventaja de s30 y se reanuda con la firma autorizada
 - **s32** terminó a las 12:02 (población final 2.579, sin pausa ni extinción).
 - **Diagnóstico de la pausa de s30** (`ap10_pausa_diag.py`, época 1.400, 512 bichos × 4 sorteos; regla fijada el 03-12): `patch_gain` de s30 = 0,156 · 0,109 · 0,135 · 0,152, **media 0,138 (≥ 0,10) y los 4 > 0 → VENTAJA REAL**. Referencias: s31 −0,050 y s32 −0,103 (por debajo de las políticas fijas). Laberinto ≤ 0,006 y comunicación 0 en todos. Datos en `runs/fase1d/_ap10_pausa_diag.jsonl` y `ap10_pausa_diag.log`.
 - Por tanto, la cadena firmó `CAPABILITY_REVIEW.json` solo para s30 (mancha a 0,4, autorización del responsable del 03-12) y reanudó s30 desde la 1.400 a las 12:15. **Conclusión: firme para esta semilla:** s30 es el primer mundo de la medida de apertura con una ventaja real en el examen de la mancha lejana (~2,3 veces la tasa de éxito de las políticas fijas); s31 y s32, no.
