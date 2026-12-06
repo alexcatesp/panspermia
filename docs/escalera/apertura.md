@@ -206,3 +206,17 @@ T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 
 **Calibración (03-12, 04:32):** ½ comida se extingue en la época 7; 70 % viable (2.422 bichos; nacimientos 23.858 por época en 101–150, < 28.800). Elegido `k_mean` 6,080. Mundos lanzados a las 04:32.
 
 **Pausa de capacidad (03-12):** s30 pausada en la época 1.400 por `patch_gain` 0,219 (42 % frente a 20 %). Diagnóstico con 512 bichos y 4 sorteos (`ap10_pausa_diag.py`; se confirma si la media ≥ 0,10 y los 4 > 0); si confirma, revisión solo para s30 (mancha a 0,4) y reanudación (decisión del responsable). La regla de la parte 10 se aplica cuando s30 llegue a 2.000 épocas; si queda en pausa, se analiza con s31 y s32 y la pausa se anota como resultado.
+
+**Resultado (05-12, analizado el 06-12 a las 23:56; `apertura10_regla.py`):** s30 terminó el 05-12 a las 13:30 tras la firma (sin más pausas; población final 2.308), s31 2.541 y s32 2.579; ninguna extinción.
+
+| Semilla | Nacimientos 1.501–2.000 | E | T | T/E | Ocultas (1.501–2.000) | Padre T |
+|---|---|---|---|---|---|---|
+| 30 | 31.329 | 22,9 | 2,03 | 0,09 | 34,9 | 9,18 |
+| 31 | 31.402 | 32,0 | 4,11 | 0,13 | 10,2 | extinguido |
+| 32 | 31.876 | 32,0 | 32,0 | 1,00 | 26,0 | 25,58 |
+
+- **Manipulación: 0/3** (se exigía < 28.800 en 3/3). Con el 70 % de comida el tope dejó de atar al principio (23.858 en las épocas 101–150), pero la selección lo volvió a llenar. Por la regla, el resto no se interpreta como efecto de la escasez.
+- **Abierto: no** (T/E ≥ 0,5 solo en s32). Más novedad que el padre: 1/2 pares, cociente de medianas 0,98.
+- s32 añade 32 por época en toda la ventana tardía, el tope de `NOVELTY_MAX_ADD`: la medida está saturada en ese mundo y su T/E 1,00 no distingue apertura de deriva rápida (ya vimos en la parte 6 que más novedad no es novedad adaptativa).
+- **Hallazgo aparte (firme para s30):** ventaja real en la mancha lejana en la época 1.400 (`patch_gain` medio 0,138 con 512 bichos × 4 sorteos; s31 −0,05 y s32 −0,10).
+- **Conclusión: negativo por la regla.** Quitar comida de una vez no basta: la población se adapta y la reproducción vuelve al tope. Para que la competencia por comer limite de forma sostenida, haría falta escasez que siga a la población (p. ej., una rampa) o quitar el tope del motor.
