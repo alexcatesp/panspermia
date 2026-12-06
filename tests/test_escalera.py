@@ -163,3 +163,17 @@ def test_alga_swap_only_one_alga_feeds(monkeypatch):
     assert out[1000][1][feeds] > 0 and out[1000][1][1 - feeds] == 0
     assert np.isclose(out[1000][0][feeds], out[0][0][feeds])
     assert out[1000][0][1 - feeds] < out[0][0][1 - feeds]
+
+
+def test_birth_cap_is_overridable(monkeypatch):
+    """Apertura, parte 11: MAX_BIRTHS_PER_STEP se puede sustituir desde la cola y limita los nacimientos
+    por paso; con más tope nacen todos los que pueden."""
+    from panspermia import experiment
+    assert "MAX_BIRTHS_PER_STEP" in experiment.CONFIG_OVERRIDABLE
+    s = island.init_island(0, b"escalera-test", n_max=64, n_init=16, env_overrides={"repro_mode": "energia"})
+    s = s.replace(age=jnp.where(s.alive, config.MIN_REPRO_AGE, 0), energy=jnp.where(s.alive, 60.0, 0.0),
+                  pheno=s.pheno.replace(repro_threshold=jnp.full(64, 15.0), offspring_frac=jnp.full(64, 0.5)))
+    for cap, want in ((4, 4), (32, 16)):
+        monkeypatch.setattr(config, "MAX_BIRTHS_PER_STEP", cap)
+        _, n, _ = island._births(s, jax.random.PRNGKey(1))
+        assert int(n) == want
