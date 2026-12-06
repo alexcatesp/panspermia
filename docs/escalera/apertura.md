@@ -220,3 +220,16 @@ T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 
 - s32 añade 32 por época en toda la ventana tardía, el tope de `NOVELTY_MAX_ADD`: la medida está saturada en ese mundo y su T/E 1,00 no distingue apertura de deriva rápida (ya vimos en la parte 6 que más novedad no es novedad adaptativa).
 - **Hallazgo aparte (firme para s30):** ventaja real en la mancha lejana en la época 1.400 (`patch_gain` medio 0,138 con 512 bichos × 4 sorteos; s31 −0,05 y s32 −0,10).
 - **Conclusión: negativo por la regla.** Quitar comida de una vez no basta: la población se adapta y la reproducción vuelve al tope. Para que la competencia por comer limite de forma sostenida, haría falta escasez que siga a la población (p. ej., una rampa) o quitar el tope del motor.
+
+## Parte 11: sin tope de nacimientos (prerregistro, 07-12-2026, 00:35)
+
+**Hipótesis:** en la parte 10 la selección volvió a llenar el tope del motor (32 nacimientos por paso): la reproducción siguió siendo una lotería entre los que tienen energía. Si se quita el tope, la población crece hasta que la comida por cabeza la frene (competencia que sigue a la población, dependiente de la densidad) y la reproducción pasa a depender de comer mejor que el vecino; eso podría sostener la innovación.
+**Mundo:** `ap11-sin-tope` = `ap10-escaso` (padre) con `MAX_BIRTHS_PER_STEP` 256 (una sola cosa; rama `escalera-p4`, `e9a8ffc`: la constante pasa a ser sustituible desde la cola; por defecto 32, idéntico bit a bit; test `test_birth_cap_is_overridable`). Decidido por Claude de forma autónoma (petición del responsable del 07-12: encadenar experimentos mientras la GPU esté libre).
+**Calibración:** `k_mean` 6,080 (70 %, el del padre) y 5,211 (60 %), s30 × 150 épocas, ambos con tope 256 (`apertura11cal.json`). Se elige el nivel con **más** comida (el más cercano al padre) que sea viable (sin extinción y población mínima ≥ 64 en 101–150) y en el que nada externo ate la reproducción en 101–150: nacimientos medios < 230.400 por época (0,9 × 256.000) y población media < 3.891 (0,95 × 4.096 huecos). Lo aplica `apertura11_elige.py`; si ninguno vale, marca `apertura11_sin_nivel` y no se lanza. Si se elige el 60 %, el mundo difiere del padre en dos cosas y se dirá.
+**Mundos:** semillas 30–32 × 2.000 épocas. Cadena `scripts/escalera/apertura11.sh`; marcas `apertura11cal_hecho` y `apertura11_hecho`; análisis `apertura11_regla.py`.
+**Reglas (fijadas antes de lanzar):**
+- **Manipulación:** en 1.501–2.000, nacimientos medios < 230.400 por época y población media < 3.891 en 3/3. Si no, algo externo sigue atando y el resto no se interpreta como efecto de quitar el tope.
+- **Abierto:** T/E ≥ 0,5 en 3/3.
+- **Más novedad (descriptivo):** T(sin tope) > T(ap10-escaso) en 3/3 pares y mediana × ≥ 1,25.
+- Limitación conocida: `novelty_added` está topado en 32 por época (`NOVELTY_MAX_ADD`); un mundo en el tope (T ≥ 31,5) se señala, porque su T/E no distingue apertura de deriva rápida.
+- Una extinción se anota y no se reintenta. Una pausa de capacidad se anota y se consulta al responsable (no se firma nada sin él). Sin cambios de umbral.

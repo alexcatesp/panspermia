@@ -1304,6 +1304,21 @@
    "condicion": "ap10-escaso"
   },
   {
+   "id": "apertura11",
+   "padre": "apertura10",
+   "titulo": "Apertura, parte 11: sin tope de nacimientos",
+   "corto": "+ sin tope",
+   "estado": "auto",
+   "resultado": null,
+   "anade": "a ap10-escaso, tope de nacimientos 256 por paso en vez de 32 (MAX_BIRTHS_PER_STEP), para que la comida por cabeza y no el motor limite la reproducción",
+   "texto": "Lanzada el 07-12-2026 a las 00:36: calibración (s30 × 150 épocas, 70 % y 60 % de comida, se elige el de más comida sin atadura) y 3 × 2.000 épocas. Reglas en apertura.md: manipulación (nacimientos < 230.400 y población < 3.891 en 3/3), abierto (T/E ≥ 0,5 en 3/3), más novedad que ap10-escaso en 3/3 pares (descriptivo).",
+   "ref": "docs/escalera/apertura.md",
+   "recurso": "GPU",
+   "principal": true,
+   "cola": "apertura11cal.json",
+   "condicion": "ap11-sin-tope"
+  },
+  {
    "id": "trazas",
    "padre": "P5d",
    "titulo": "Trazas de elegibilidad (plan B 1)",
