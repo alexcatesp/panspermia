@@ -2139,3 +2139,8 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 ### 03:05 (07-12) · Parte 11: calibración hecha, se elige el 70 % de comida (el del padre)
 - Calibración (s30 × 150 épocas, tope 256): con el 70 % (`k_mean` 6,080), viable, nacimientos 24.306 por época y población 2.721 en 101–150 (sin atadura; final 2.924); con el 60 % (5,211), viable, 20.609 y 2.206 (final 2.752). La regla elige el de más comida: **70 %**, así que `ap11-sin-tope` difiere del padre solo en el tope. En 101–150 tampoco el padre estaba en el tope (23.858): la diferencia solo puede aparecer cuando la selección empuje los nacimientos por encima de 32.000. Las épocas del 60 % iban a ~29 s (el padre, ~10–12 s): a vigilar la duración.
 - `ap11-sin-tope` s30 en marcha desde las 03:02.
+
+### 20:45 (07-12) · Parte 11: s30 terminada (17,5 h): la manipulación funciona, sin apertura
+- **s30** terminó a las 20:37 sin pausa (población final 2.227; tocó 0 en la época 2 y se repobló, como el padre). Sin el tope, los nacimientos suben a ~37.000–38.800 por época desde la época 250 (el padre se quedaba en 31.300–31.900) y la población baja algo (2.109–2.254 frente a ~2.430): la comida por cabeza frena la reproducción. Manipulación cumplida en esta semilla (nacimientos 38.021 < 230.400; población 2.159 < 3.891).
+- Novedad: E 32,0 (en el tope de la medida), T 4,00, **T/E 0,125: sin apertura** en s30. Frente al padre s30, T ×2,0 (2,03). Ocultas 18,1 (padre 34,9). VA final +0,16.
+- Las épocas van a ~30 s (el padre, ~10 s): previsión de s31 hacia las 14:00 del 08-12 y s32 hacia las 07:30 del 09-12. s31 en marcha desde las 20:38.
