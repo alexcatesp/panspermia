@@ -2144,3 +2144,7 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **s30** terminó a las 20:37 sin pausa (población final 2.227; tocó 0 en la época 2 y se repobló, como el padre). Sin el tope, los nacimientos suben a ~37.000–38.800 por época desde la época 250 (el padre se quedaba en 31.300–31.900) y la población baja algo (2.109–2.254 frente a ~2.430): la comida por cabeza frena la reproducción. Manipulación cumplida en esta semilla (nacimientos 38.021 < 230.400; población 2.159 < 3.891).
 - Novedad: E 32,0 (en el tope de la medida), T 4,00, **T/E 0,125: sin apertura** en s30. Frente al padre s30, T ×2,0 (2,03). Ocultas 18,1 (padre 34,9). VA final +0,16.
 - Las épocas van a ~30 s (el padre, ~10 s): previsión de s31 hacia las 14:00 del 08-12 y s32 hacia las 07:30 del 09-12. s31 en marcha desde las 20:38.
+
+### 14:40 (08-12) · Parte 11: s31 terminada; la apertura ya no puede cumplirse
+- **s31** terminó a las 14:33 sin pausa ni extinción (población final 1.630). Épocas 1.501–2.000: nacimientos 48.695 por época (padre 31.402), población 2.347 (manipulación cumplida en esta semilla), E 32,0, T 2,52, **T/E 0,079**, ocultas 9,0. Frente al padre s31, T 2,52 < 4,11.
+- Con s30 (0,125) y s31 (0,079) bajo 0,5, **«abierto» (3/3) ya no puede cumplirse**, ni «más novedad» (3/3 pares). s32 se termina para completar la manipulación y la tabla (en marcha desde las 14:33; previsión ~08:00 del 09-12).
