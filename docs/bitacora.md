@@ -2155,3 +2155,8 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **s32** terminó a las 13:08 (población final 2.890). Análisis `apertura11_regla.py` (`runs/fase1d/_apertura11_regla.txt`): épocas 1.501–2.000, nacimientos 48.380 y población 2.355, E 32,0, T 13,11, **T/E 0,41**, ocultas 10,0.
 - **Regla:** manipulación **3/3** (nacimientos 38.021 · 48.694 · 48.380 < 230.400; población 2.159 · 2.347 · 2.355 < 3.891); **abierto no** (T/E 0,13 · 0,08 · 0,41); más novedad que `ap10-escaso` **1/3 pares** (cociente de medianas 0,97). Ningún mundo en el tope de la medida.
 - **Conclusión: negativo, firme para 3 semillas.** Es el primer mundo de la medida en que nada externo ata la reproducción (la frena la comida por cabeza) y aun así la novedad decae. El tope del motor no era lo que impedía la apertura. Tabla en `apertura.md` (parte 11).
+
+### 23:45 (09-12) · Decisión del responsable: diagnosticar la medida de apertura antes de más mundos; panel 11 convocado
+- «models» preguntó si panspermia podía ir a Google Colab (200 unidades al mes). Le respondí con datos (no hay nada pendiente; la determinación bit a bit es por tipo de GPU, así que una parte entera tendría que ir allí; ~100–150 unidades por parte en una L4, estimación sin medir).
+- **Responsable (23:41):** primero un diagnóstico de la medida (11 negativos seguidos; ¿es `novelty_added` el cuello?), en CPU; para la GPU, esperar a la local.
+- Panel 11 convocado con el informe `docs/escalera/panel/11_diagnostico_apertura_informe.md`: opciones D1 (control positivo sintético de la medida), D2 (medidas alternativas no acumuladas y MODES), D3 (rehacer la medida sin censura con las grabaciones de `ap11-sin-tope`) y D4 (combinación).
