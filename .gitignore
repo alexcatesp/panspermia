@@ -16,3 +16,4 @@ node_keys/
 
 # PDF de artículos: solo copia local (derechos de autor); en el repo van fichas, enlaces y BibTeX
 docs/bibliografia/**/pdf/
+gpu.pedida

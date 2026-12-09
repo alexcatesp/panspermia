@@ -61,4 +61,6 @@ Criterio: una idea biológica (veneno, cambio ambiental, depredación) no se des
 
 **Apertura parte 9 (pensar gratis, `C_NEURON` 0):** **negativo por la regla** (03-12): s31 extinguida; el cerebro crece ×3,5 y ×3,2; T/E 0,29 y 0,80 (pulso que ya baja); más novedad 1/2. Indicio: oleadas de novedad con cerebros grandes. Reabrir el coste por neurona si un mundo con apertura muestra el cerebro como límite.
 
-**Apertura parte 10 (comida escasa):** en curso (03-12, 04:05): los nacimientos están en el tope del motor en todos los mundos de la medida; se prueba si con menos comida, cuando reproducirse depende de comer, la novedad se sostiene.
+**Apertura parte 10 (comida escasa):** **negativo por la regla** (06-12): la selección vuelve a llenar el tope de nacimientos (manipulación 0/3); T/E 0,09 · 0,13 · 1,00 (s32 en el tope de la medida). Hallazgo aparte: ventaja real de s30 en la mancha lejana.
+
+**Apertura parte 11 (sin tope de nacimientos, 256 por paso):** **negativo por la regla con la manipulación cumplida** (09-12): la comida por cabeza frena la reproducción (3/3), pero T/E 0,13 · 0,08 · 0,41 y más novedad que el padre en 1/3 pares. El tope del motor no era el obstáculo; no reabrir salvo que otro cambio vuelva a llenarlo.

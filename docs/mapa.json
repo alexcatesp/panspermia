@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-10-26 06:46",
+ "actualizado": "2026-12-09 13:15",
  "nota": "Árbol de posibilidades del proyecto para el panel local (python -m panspermia.panel). Se mantiene a mano con cada experimento, resultado o decisión, como la bitácora. Cada nodo cuelga de 'padre'. resultado: positivo (✓) | indicio (◐) | negativo (✗) | descartado (✗, error de diseño o de medida) | no concluyente (~) | aparcado (⏸) | null si aún no hay. estado: hecho | en curso | pendiente | decision | auto (lo calcula el panel a partir de 'cola' o 'jsonl'). 'anade': qué añade la rama respecto a su padre (escalera de complejidad: idealmente una sola cosa por paso). 'camino_principal': de lo más sencillo a lo más complejo. 'salto': true si la rama añadió varias cosas a la vez (difícil saber cuál causó el efecto). 'corto': nombre bajo el nodo en el dibujo del árbol.",
  "arbol": [
   {
@@ -1308,10 +1308,10 @@
    "padre": "apertura10",
    "titulo": "Apertura, parte 11: sin tope de nacimientos",
    "corto": "+ sin tope",
-   "estado": "auto",
-   "resultado": null,
+   "estado": "negativo",
+   "resultado": "✗",
    "anade": "a ap10-escaso, tope de nacimientos 256 por paso en vez de 32 (MAX_BIRTHS_PER_STEP), para que la comida por cabeza y no el motor limite la reproducción",
-   "texto": "Lanzada el 07-12-2026 a las 00:36: calibración (s30 × 150 épocas, 70 % y 60 % de comida, se elige el de más comida sin atadura) y 3 × 2.000 épocas. Reglas en apertura.md: manipulación (nacimientos < 230.400 y población < 3.891 en 3/3), abierto (T/E ≥ 0,5 en 3/3), más novedad que ap10-escaso en 3/3 pares (descriptivo).",
+   "texto": "07–09-12-2026, ap11-sin-tope (k_mean 6,080, tope 256) × semillas 30–32 × 2.000 épocas; tres caídas de WSL y un apagón (s32 reanudada desde la época 1.920, idéntica bit a bit). Negativo por la regla con la manipulación cumplida (3/3): nacimientos en 1.501–2.000 de 38.021 · 48.694 · 48.380 y población de 2.159 · 2.347 · 2.355; la comida por cabeza, no el motor, frena la reproducción. T/E 0,13 · 0,08 · 0,41 (sin apertura); frente a ap10-escaso, 1/3 pares, cociente 0,97. El tope de nacimientos no era lo que impedía la apertura.",
    "ref": "docs/escalera/apertura.md",
    "recurso": "GPU",
    "principal": true,

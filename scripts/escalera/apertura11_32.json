@@ -1,0 +1,30 @@
+[
+ {
+  "name": "ap11-sin-tope",
+  "node": "fase1d-w0",
+  "seeds": [
+   32
+  ],
+  "epochs": 2000,
+  "n_max": 4096,
+  "n_init": 512,
+  "block": "APERTURA11",
+  "description": "Apertura, parte 11: ap10-escaso sin tope de nacimientos (256 por paso), k_mean 6.08",
+  "env": {
+   "attack_on": 1,
+   "chem_on": 1,
+   "signal_on": 1,
+   "seasonal": 0,
+   "repro_mode": "energia",
+   "drift": 0.0,
+   "k_mean": 6.08
+  },
+  "config": {
+   "K_CUT": 1.5,
+   "FOOD_JUMP_PERIOD": 1000,
+   "FOOD_JUMP_DIST": 64.0,
+   "C_NEURON": 0.0,
+   "MAX_BIRTHS_PER_STEP": 256
+  }
+ }
+]

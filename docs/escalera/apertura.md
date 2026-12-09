@@ -233,3 +233,16 @@ T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 
 - **Más novedad (descriptivo):** T(sin tope) > T(ap10-escaso) en 3/3 pares y mediana × ≥ 1,25.
 - Limitación conocida: `novelty_added` está topado en 32 por época (`NOVELTY_MAX_ADD`); un mundo en el tope (T ≥ 31,5) se señala, porque su T/E no distingue apertura de deriva rápida.
 - Una extinción se anota y no se reintenta. Una pausa de capacidad se anota y se consulta al responsable (no se firma nada sin él). Sin cambios de umbral.
+
+**Resultado (09-12-2026, 13:08; `apertura11_regla.py`, salida en `runs/fase1d/_apertura11_regla.txt`):** las tres semillas terminan 2.000 épocas sin pausa (poblaciones finales 2.227 · 1.630 · 2.890). s30 tocó 0 en la época 2 y se repobló, como su padre. s32 se cortó por un apagón en la época 1.926 y se reanudó desde la 1.920; la época 1.921 repetida coincide con la de antes del corte (población 2.671, nacimientos 37.990, ataques 30.333).
+
+| Semilla | Nacimientos 1.501–2.000 | Población | E | T | T/E | Ocultas | Padre T |
+|---|---|---|---|---|---|---|---|
+| 30 | 38.021 | 2.159 | 32,0 | 4,00 | 0,13 | 18,1 | 2,03 |
+| 31 | 48.694 | 2.347 | 32,0 | 2,52 | 0,08 | 9,0 | 4,11 |
+| 32 | 48.380 | 2.355 | 32,0 | 13,11 | 0,41 | 10,0 | 32,0 (en el tope) |
+
+- **Manipulación: 3/3.** Sin el tope, los nacimientos suben un 21–55 % sobre el padre (31.300–31.900) y la población baja a ~2.150–2.360: la comida por cabeza, no el motor, frena la reproducción. Por primera vez en la medida de apertura, nada externo ata la reproducción.
+- **Abierto: no** (T/E 0,13 · 0,08 · 0,41; ninguna ≥ 0,5). s32 es la más alta, sin llegar.
+- **Más novedad que el padre: no** (1/3 pares; cociente de medianas 0,97). Ningún mundo de la parte 11 está en el tope de la medida; el padre s32 sí.
+- **Conclusión: negativo por la regla, con la manipulación cumplida.** Es el negativo más limpio de la serie: la reproducción depende de comer mejor que el vecino y aun así la novedad decae como en los demás mundos. El tope de nacimientos no era lo que impedía la apertura.
