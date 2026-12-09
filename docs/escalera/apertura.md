@@ -246,3 +246,30 @@ T 11,44 · 5,38 · 5,05 y T/E 0,36 · 0,17 · 0,19: **sin apertura**. Mediana T 
 - **Abierto: no** (T/E 0,13 · 0,08 · 0,41; ninguna ≥ 0,5). s32 es la más alta, sin llegar.
 - **Más novedad que el padre: no** (1/3 pares; cociente de medianas 0,97). Ningún mundo de la parte 11 está en el tope de la medida; el padre s32 sí.
 - **Conclusión: negativo por la regla, con la manipulación cumplida.** Es el negativo más limpio de la serie: la reproducción depende de comer mejor que el vecino y aun así la novedad decae como en los demás mundos. El tope de nacimientos no era lo que impedía la apertura.
+
+## Diagnóstico de la medida (panel 11; prerregistro, 09-12-2026, 23:55)
+
+**Motivo:** 11 negativos seguidos. Decisión del responsable (09-12, 23:41): comprobar si la medida es el cuello antes de lanzar más mundos, en CPU y con datos guardados. El panel 11 (`docs/escalera/panel/11_*`) votó por unanimidad D1 y después D2 barata; D3 solo si sale «no concluyente».
+
+**D1, control sintético de la medida** (`scripts/escalera/diag_medida.py`, solo CPU). Usa la misma lógica que `NoveltyArchive.update`: `NOVELTY_K` 15, umbral 0,15, 512 muestras por época, 12 dimensiones y 2.000 épocas. El k-NN se calcula con un árbol k-d; su equivalencia con `_pairwise` se comprueba antes en 300 épocas, y los `novelty_added` tienen que coincidir en ≥ 99 % de las épocas.
+
+Cada época, la población es una nube de 512 puntos, centro + N(0, σ²) por dimensión, recortada a [0,1]. Se calibra σ antes de mirar ningún resultado: se toma el valor de {0,01; 0,02; 0,03; 0,05; 0,08; 0,12} cuyo proceso estacionario (C con una sola moda en 0,5) da en las épocas 1–10 la `novelty_mean` más cercana a la mediana real de los mundos de apertura en esas épocas.
+
+Procesos (10 semillas cada uno, con tope de 32 y sin tope, es decir, 512):
+- **A1, abierto fuerte:** paseo con pasos de longitud 0,01 por época en dirección al azar, sin recortar el centro (espacio no acotado).
+- **A2, paseo dentro de la caja:** igual, reflejado en [0,1], con longitudes de paso de 0,002, 0,005, 0,01, 0,02 y 0,05.
+- **B, convergente:** paso 0,02 · 100/t, con t la época.
+- **C, estacionario entre modas:** 4 centros fijos al azar; la población se reparte entre ellos con pesos de Dirichlet(1) nuevos en cada época.
+
+T/E se calcula igual que en los mundos: T en 1.501–2.000, E en 101–300. **v\*** es la longitud de paso mínima de A2 con T/E ≥ 0,5 en ≥ 9/10 (con tope de 32).
+
+**D2a, velocidad del descriptor medio en los mundos.** Con las columnas `desc_*` de `stats/`, s(t) = ‖d̄(t) − d̄(t−100)‖ y R = media de s en 1.501–2.000 / media de s en 101–300. Mundos: todos los de apertura con 2.000 épocas que no se extinguieron (ap-C, ap-Cbar, ap2-salto, ap2-salto-fijo, ap3-ataque, ap4-ataque-senal, ap4-largo, ap6-quimica, ap9-neurona-gratis, ap10-escaso y ap11-sin-tope); ap-P0 y ap2-P0 como referencia. El mismo s se calcula con los centros sintéticos para comparar en las mismas unidades.
+
+**Reglas (fijadas antes de calcular):**
+- **La medida es ciega**, y por tanto el cuello: A1 con tope de 32 da T/E < 0,3 de mediana. Los negativos de las partes 1–11 pasan a «no concluyentes».
+- **La medida es válida:** A1 con tope de 32 da T/E ≥ 0,5 en ≥ 9/10, y B y C dan T/E < 0,2 en ≥ 9/10. Si C da ≥ 0,5 en ≥ 5/10, la medida confunde alternancia con novedad y se anota.
+- **La medida es el cuello también si** es válida, pero los mundos se siguen moviendo mientras la medida dice que no: R ≥ 0,5 en ≥ 2/3 semillas de ≥ 2 tipos de mundo cuyo T/E sea < 0,3.
+- **Los mundos se cierran de verdad:** la medida es válida y R < 0,3 en ≥ 2/3 semillas de ≥ 3 tipos de mundo (sin ninguno en el caso anterior).
+- **No concluyente:** cualquier otro caso. Entonces se hace D3 (descriptores completos desde los checkpoints de `ap11-sin-tope`, sin muestreo ni tope) antes de usar la GPU.
+- Descriptivo: v\* (sensibilidad) frente a la velocidad tardía real, la diferencia entre tope 32 y sin tope, y la sospecha del grupo (muestra dentro de la referencia del k-NN).
+- Seguridad: un solo proceso en WSL, sin JAX en el camino y pico de memoria < 3 GB.
