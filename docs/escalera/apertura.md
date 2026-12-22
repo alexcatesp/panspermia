@@ -1,5 +1,7 @@
 # Medida de apertura evolutiva (ADR-036, rec. 3 de la auditoría) — prerregistro, 16-11-2026
 
+> **Aviso (23-12-2026): dos efectos, pendientes de revisión.** `novelty_added` usa un umbral fijo en 12 dimensiones, y cada canal encendido (ataque, señal, química) activa dimensiones que en el mundo de control son constantes. Una población quieta da más «novedad» cuantas más dimensiones activas tiene. Por eso el efecto de la depredación (×2,6, parte 3) y el de las señales (×3,2, parte 4) **dejan de ser firmes y quedan pendientes de revisión**: no se declaran falsos. También quedan en revisión el orden «P0 ≪ salto < depredación < depredación + señales» y toda comparación de T entre mundos con canales distintos (con los nulos P0, y `ap6-quimica` frente a `ap4`). No les afecta a las comparaciones entre mundos con los mismos canales (partes 2, 6, 9, 10 y 11). La sensibilidad del umbral T/E ≥ 0,5 también cambia con las dimensiones. Detalle al final: «Corrección de la medida».
+
 **Pregunta (sí/no):** ¿sigue apareciendo novedad conductual en la última cuarta parte de una ejecución de 2.000 épocas más de lo que aparece sin selección?
 
 **Mundos (3 semillas cada uno, 30–32, 2.000 épocas, sustrato 3.8.0 de `escalera-c`):** `ap-C` (P5-inmediato con δ), `ap-Cbar` (δ barajado: el mismo mundo sin aprendizaje guiado) y `ap-P0` (nulo sin selección: mundo feliz). Cola `scripts/escalera/apertura_<semilla>.json`, cadena `scripts/escalera/apertura.sh` (marca `apertura_hecho`, log `runs/fase1d/apertura_mundos.log`).
@@ -79,7 +81,7 @@ Semillas 33–35 de `ap3-ataque` (`scripts/escalera/apertura3b.sh`, marca `apert
 ### Resultado de la réplica de la parte 3 (20-11-2026, 20:50; terminada a las 20:31)
 
 T de ap3-ataque, semillas 30–35: 1,34 · 1,40 · 1,21 · 1,35 · 0,68 · 0,81 (mediana 1,27). T/E: 0,13 · 0,28 · 0,15 · 0,19 · 0,22 · 0,05.
-- **El indicio se confirma** por la regla prerregistrada: 6/6 semillas con T > 0,34 (2·mediana P0) y > 0,49 (mediana ap2-salto); mínimo 0,68. La depredación sostiene ≈ 2,6× más novedad tardía absoluta que el mismo mundo sin ataque (mediana 1,27 frente a 0,49) y ≈ 7× el nulo.
+- **[Pendiente de revisión desde el 23-12: el mundo con ataque tiene una dimensión activa más]** **El indicio se confirma** por la regla prerregistrada: 6/6 semillas con T > 0,34 (2·mediana P0) y > 0,49 (mediana ap2-salto); mínimo 0,68. La depredación sostiene ≈ 2,6× más novedad tardía absoluta que el mismo mundo sin ataque (mediana 1,27 frente a 0,49) y ≈ 7× el nulo.
 - **Apertura: no** (T/E ≥ 0,5 en 0/6; máx. 0,28). Sigue siendo una novedad que decae en proporción, aunque a un nivel más alto. Queda abierto si ese nivel es adaptativo o saturación del archivo (se llena hasta ~8,6 mil entradas): hace falta el modelo sombra. Script: `scripts/escalera/apertura3b_regla.py`.
 
 ## Parte 4: depredación y señales (prerregistro, 20-11-2026, 20:55)
@@ -93,7 +95,7 @@ T de ap3-ataque, semillas 30–35: 1,34 · 1,40 · 1,21 · 1,35 · 0,68 · 0,81 
 Cadena acabada a las 09:48 sin caídas ni extinciones (pob. final 3.189 en s32). `scripts/escalera/apertura4_regla.py`:
 T (épocas 1501–2000) = 3,46 / 3,89 / 5,54; E = 27,4 / 15,5 / 30,4; T/E = 0,13 / 0,25 / 0,18. clados vivos ≈ 107–131 (P0 ≈ 345).
 - **Apertura: no** (T/E < 0,5 en 3/3; T sí > 2·P0 = 0,34 en 3/3).
-- **Las señales añaden novedad absoluta: sí** (mediana T 3,89 > 1,5·1,27 = 1,9 en 3/3; ×3,1 sobre ap3-ataque, ×≈ 20 sobre P0).
+- **[Pendiente de revisión desde el 23-12]** **Las señales añaden novedad absoluta: sí** (mediana T 3,89 > 1,5·1,27 = 1,9 en 3/3; ×3,1 sobre ap3-ataque, ×≈ 20 sobre P0).
 - Cautela: el archivo llega a ~18.500 entradas; la novedad absoluta puede ser saturación. T/E sigue bajando. Pendiente: modelo sombra.
 
 ### Réplica de la parte 4 (prerregistro, 21-11-2026, 12:55)
@@ -102,7 +104,7 @@ T (épocas 1501–2000) = 3,46 / 3,89 / 5,54; E = 27,4 / 15,5 / 30,4; T/E = 0,13
 
 ### Resultado de la réplica de la parte 4 (22-11-2026, 04:50)
 
-Terminó a las 03:09 sin incidencias. T = 2,04 / 5,45 / 4,25; T/E = 0,09 / 0,17 / 0,15. Con las 6 semillas: T 2,04–5,54, mediana 4,07 > 1,9 y T > 1,27 en 6/6: **efecto de las señales confirmado**. Apertura: no (T/E ≤ 0,25 en 6/6).
+Terminó a las 03:09 sin incidencias. T = 2,04 / 5,45 / 4,25; T/E = 0,09 / 0,17 / 0,15. Con las 6 semillas: T 2,04–5,54, mediana 4,07 > 1,9 y T > 1,27 en 6/6: **efecto de las señales confirmado** por la regla de entonces **[pendiente de revisión desde el 23-12: una dimensión activa más que `ap3-ataque`]**. Apertura: no (T/E ≤ 0,25 en 6/6).
 
 ## Parte 5: ¿la caída relativa continúa? (prerregistro, 22-11-2026, 05:00)
 
@@ -273,3 +275,45 @@ T/E se calcula igual que en los mundos: T en 1.501–2.000, E en 101–300. **v\
 - **No concluyente:** cualquier otro caso. Entonces se hace D3 (descriptores completos desde los checkpoints de `ap11-sin-tope`, sin muestreo ni tope) antes de usar la GPU.
 - Descriptivo: v\* (sensibilidad) frente a la velocidad tardía real, la diferencia entre tope 32 y sin tope, y la sospecha del grupo (muestra dentro de la referencia del k-NN).
 - Seguridad: un solo proceso en WSL, sin JAX en el camino y pico de memoria < 3 GB.
+
+### Resultado de D1 y D2a (D1 terminó el 10-12 a las 04:21; regla aplicada el 23-12-2026, 00:11)
+
+`diag_medida.py cierra`; salida en `runs/fase1d/_diag_medida_regla.txt`, marca `diag_medida_hecho`. **Veredicto: NO CONCLUYENTE, toca D3.**
+
+| Proceso (tope 32) | T/E mediana | Se exigía | Cumple |
+|---|---|---|---|
+| A1, abierto | 0,88 (0,77–0,96) | ≥ 0,5 en ≥ 9/10 | 10/10 |
+| B, convergente | 0,20 (0,19–0,23) | < 0,2 en ≥ 9/10 | 4/10 |
+| C, alterna entre 4 modas | 0,54 (0,53–0,55) | < 0,2 en ≥ 9/10 | 0/10 |
+
+- La medida no es ciega, pero **no es válida** por la regla: da novedad donde no la hay. C supera 0,5 en 10/10. Sin tope, C baja a 0,27: parte del fallo lo pone el tope, que deja E en 32.
+- D1 no separa si C falla por alternar o por ser una nube quieta en 12 dimensiones. Se comprueba en la corrección.
+- Sensibilidad: v\* = 0,01 por época (s tardía 0,096). Con paso 0,005 solo 1/10 llega a 0,5. Casi todos los mundos con selección se mueven más despacio, así que un T/E bajo no demuestra que estén quietos.
+- D2a: R < 0,3 en ≥ 2/3 de las semillas en 6 tipos de mundo (ap-C, ap-Cbar, ap3, ap4, ap4-largo, ap6); solo `ap2-salto-fijo` se mueve con T/E < 0,3.
+
+## Corrección de la medida (panel 12; prerregistro, 23-12-2026, 00:28)
+
+**Motivo:** `novelty_added` compara mundos con distinto número de dimensiones activas: 6 en `ap2-salto` (`speed`, `turn`, `intake`, `dispersion`, `aggregation`, `repro_age`), 7 en `ap3-ataque`, 8 en `ap4-ataque-senal` y 11 en `ap6-quimica` y `ap11-sin-tope`. Informe y votos en `docs/escalera/panel/12_*`; código en `scripts/escalera/medida_corregida.py`. Al fijar esto no se ha calculado ninguna novedad nueva con datos reales ni se ha mirado la σ real por dimensión.
+
+**Ya conocido, no ciego:** las T publicadas; la velocidad del descriptor medio (D2a); y, de la nube quieta con σ 0,05, T ≈ 0,08 · 0,19 · 0,39 con 6 · 7 · 8 dimensiones (y 0,77 con 6 y σ 0,08).
+
+### Qué se puede calcular con lo guardado
+
+- **La novedad por época en las 6 dimensiones comunes, no.** Hace falta la muestra de cada época. `novelty_archive.npy` solo tiene los puntos admitidos en 12 dimensiones; pasarlos por 6 está sesgado y no se usa.
+- **Comparar cada mundo con una nube quieta calibrada, tampoco.** Se probaron dos nubes con poblaciones sintéticas (`nubes`; valía la que diera mediana de T/T_nube en [0,8; 1,25] en 9 de 9 combinaciones) y **ninguna pasa**. Cópula gaussiana: 0,10 a 1,35. Interpolación entre vecinos: 2,2 a 13. T depende de colas que hay que extrapolar desde ~2.000 individuos a un millón de sorteos. **Q queda descartada antes de mirar datos reales.**
+- **Sí:** G y D1 por dimensiones (sintéticos), y, con permiso para leer checkpoints (orbax en WSL), D3 y F.
+
+### Reglas
+
+1. **Los dos efectos (depredación: ap3 frente a ap2; señales: ap4 frente a ap3).** Solo los decide T6: la media en 1.501–2.000 de la medida original aplicada a las **6 dimensiones comunes**, con la muestra de cada época. 6 frente a 6 semillas (30–35).
+   - **Confirmado:** Mann-Whitney exacto de una cola p ≤ 0,025 y cociente de medianas ≥ 1,25.
+   - **Descartado:** cociente ≤ 1,1 y límite superior bootstrap (unilateral, 95 %) < 1,25.
+   - **Sin decidir:** cualquier otro caso, **incluido que falten las muestras, que es la situación de hoy**. Confirmado querría decir «más recambio conductual en las dimensiones comunes», no novedad adaptativa (parte 6).
+2. **G, ¿basta la geometría?** Se busca la σ con la que una nube quieta isótropa en 6 dimensiones da la T mediana de ap2-salto, y con esa σ se predicen los cocientes 7/6 y 8/7 (rejilla 0,05–0,08; 5 semillas; mediana; interpolación en log T). Parte explicada = log(previsto)/log(observado). ≥ 1: **la geometría basta** y el dato original deja de ser evidencia del efecto. < 0,5: **no basta**. En medio: intermedio. No aplica si la σ sale de la rejilla, T no crece con σ o el cociente observado es ≤ 1,1. **G no confirma ni descarta el efecto:** la nube real no es isótropa ni gaussiana.
+3. **D3 en `ap11-sin-tope` (s30–s32).** Checkpoints de las épocas 600 a 2.000, cada 100 (15), con todos los adultos (igualados al mínimo de los 15) y las 11 dimensiones activas. L = distancia media a los 15 vecinos más próximos en la unión de los checkpoints **anteriores**, promediada en los 5 últimos. Nulo: 999 permutaciones del orden de los checkpoints. No usa el umbral 0,15 ni el tope, y una población quieta o que alterna entre estados ya vistos es intercambiable, así que el fallo de C no le afecta.
+   - p ≤ 0,05 en 3/3: **sigue desplazándose**. No equivale a apertura. p ≤ 0,05 en ≤ 1/3: **no se detecta desplazamiento**. En 2/3: sin decidir. En las 6 comunes, descriptivo.
+   - **Control sintético, ya hecho** (`valida`, 20 semillas, 6 y 11 dimensiones; p ≤ 0,05): nube quieta 0 y 1; C 0 y 0; alternancia lenta 0 y 0; convergente 3 y 3; paso 0,005, 16 y 16; paso 0,002, 13 y 14. **Límite:** una deriva que vuelve al centro también da positivo (τ 200 épocas, 8 y 9; τ 800, 14 y 14). Por eso un positivo no distingue «sitios nuevos» de «vagabundeo».
+   - **Aviso:** el informe al panel pedía ≤ 2/20 falsos positivos y B dio 3/20. La puerta se fija en ≤ 3/20 **después de ver ese dato sintético**, porque B aún se mueve algo al final y la regla exige 3/3 mundos.
+4. **F, descriptiva:** fracción de la época 2.000 a ≥ 0,15 (15 vecinos, 6 dimensiones comunes, 256 individuos) de la población de la 1.000, menos la misma fracción frente a otra parte de la propia 2.000. Con y sin `repro_age` (censurada). Una foto de dos instantes: no decide nada.
+5. **D1 con 6, 7, 8 y 11 dimensiones** (σ 0,05; tope 32; 5 semillas), y nube quieta de una sola moda también en 12: cuánto cambia T/E por construcción y si C falla por alternar. Descriptivo. No reabre los veredictos de «sin apertura» por sí solo.
+6. Antes de leer checkpoints, `canales` comprueba que las columnas que varían son las previstas. `extrae` solo guarda un checkpoint si las medias de sus descriptores coinciden con `stats` (tolerancia 10⁻⁶).

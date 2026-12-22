@@ -15,9 +15,9 @@ import glob, json, math, os, re, sys
 import numpy as np
 from scipy.spatial import cKDTree
 
-ROOT = '/mnt/d/Development/panspermia/'
+ROOT = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', '..')).replace(os.sep, '/') + '/'
 R = ROOT + 'runs/fase1d/'
-cfg = open(ROOT + 'src/panspermia/config.py').read()
+cfg = open(ROOT + 'src/panspermia/config.py', encoding='utf-8').read()
 def const(name):
     return float(re.search(rf'^{name}\s*=\s*([0-9.]+)', cfg, re.M).group(1))
 K, THR, SAMPLE, MAX_ADD = int(const('NOVELTY_K')), const('NOVELTY_THRESHOLD'), int(const('NOVELTY_SAMPLE')), int(const('NOVELTY_MAX_ADD'))
@@ -250,5 +250,17 @@ def cmd_regla():
     print('medida válida:', valida, '· VEREDICTO:', v)
 
 
+def cmd_cierra():
+    """Aplica la regla, guarda su salida en _diag_medida_regla.txt y deja la marca diag_medida_hecho."""
+    import contextlib, io
+    buf = io.StringIO()
+    with contextlib.redirect_stdout(buf):
+        cmd_regla()
+    print(buf.getvalue())
+    open(R + '_diag_medida_regla.txt', 'w', encoding='utf-8').write(buf.getvalue())
+    open(R + 'diag_medida_hecho', 'w').close()
+
+
 if __name__ == '__main__':
-    dict(equiv=cmd_equiv, calib=cmd_calib, d1=cmd_d1, d2=cmd_d2, regla=cmd_regla)[sys.argv[1]]()
+    if hasattr(sys.stdout, 'reconfigure'): sys.stdout.reconfigure(encoding='utf-8')
+    dict(equiv=cmd_equiv, calib=cmd_calib, d1=cmd_d1, d2=cmd_d2, regla=cmd_regla, cierra=cmd_cierra)[sys.argv[1]]()

@@ -2000,7 +2000,7 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 ### 20:50 (20-11) · Réplica de la parte 3 terminada: la depredación sostiene más novedad (confirmado), sin apertura
 
 - Cadena acabada a las 20:31 sin caídas. T = 0,68–1,40 en 6/6 semillas (regla: > 0,34 y > 0,49 en ≥ 5/6): **indicio confirmado**; mediana 1,27 frente a 0,49 sin ataque (×2,6). T/E ≤ 0,28 en 6/6: **sin apertura** por la regla.
-- Primer efecto replicado de todo el programa de apertura: coevolución (depredación) > mundo que cambia > mundo estático, en novedad absoluta. Falta el modelo sombra para saber si es adaptativa o saturación del archivo.
+- [Nota del 23-12: este efecto y el orden de debajo quedan pendientes de revisión; ver la entrada del 23-12.] Primer efecto replicado de todo el programa de apertura: coevolución (depredación) > mundo que cambia > mundo estático, en novedad absoluta. Falta el modelo sombra para saber si es adaptativa o saturación del archivo.
 
 ### 20:56 (20-11) · Apertura, parte 4: depredación + señales (prerregistro en `apertura.md`)
 
@@ -2017,7 +2017,7 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 
 ### 04:50 (22-11) · Réplica de la parte 4 terminada: las señales suben la novedad (confirmado), sin apertura
 
-- Semillas 33–35: T 2,04–5,45, T/E 0,09–0,17. Con las 6: mediana T 4,07 frente a 1,27 de depredación sola (×3,2), 6/6 por encima. **Firme:** depredación + señales sostienen más novedad absoluta que depredación sola. **Sin apertura:** T/E ≤ 0,25 en 6/6.
+- Semillas 33–35: T 2,04–5,45, T/E 0,09–0,17. Con las 6: mediana T 4,07 frente a 1,27 de depredación sola (×3,2), 6/6 por encima. [Nota del 23-12: deja de ser firme, pendiente de revisión; ver la entrada del 23-12.] **Firme:** depredación + señales sostienen más novedad absoluta que depredación sola. **Sin apertura:** T/E ≤ 0,25 en 6/6.
 - Orden de novedad tardía: P0 ≪ salto estático ≈ 0,5 < depredación 1,27 < depredación + señales 4,07. Queda saber si es adaptativo o saturación del archivo (modelo sombra).
 
 ### 05:00 (22-11) · Apertura parte 5 lanzada: ap4 a 5.000 épocas (1 mundo)

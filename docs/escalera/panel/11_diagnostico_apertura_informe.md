@@ -9,7 +9,7 @@
 ## Lo que sabemos (números)
 
 - **Medida actual** (`docs/escalera/apertura.md`, cabecera): T/E, donde T = media de `novelty_added` en las épocas 1.501–2.000 y E = media en 101–300; abierto si T/E ≥ 0,5 en 3/3. `novelty_added` = altas por época en un archivo acumulado de descriptores conductuales **medios** (ADR-007). Constantes en `src/panspermia/config.py`: `NOVELTY_K` 15, `NOVELTY_SAMPLE` 512 descriptores por época, `NOVELTY_THRESHOLD` 0,15 (distancia k-NN mínima para entrar), `NOVELTY_MAX_ADD` 32 altas por época como máximo.
-- **Resultados:** ningún mundo se abre (partes 1–11). T/E típico de 0,03 a 0,4; los únicos ≥ 0,5 están en el tope de 32 (parte 9 s32, con un pulso; parte 10 s32, con 1,00). La depredación (×2,6) y las señales (×3,2) sostienen más novedad tardía absoluta (replicado con 6 semillas). Con 5.000 épocas, T5/E 0,06–0,10 y decae sin meseta.
+- **Resultados:** ningún mundo se abre (partes 1–11). T/E típico de 0,03 a 0,4; los únicos ≥ 0,5 están en el tope de 32 (parte 9 s32, con un pulso; parte 10 s32, con 1,00). La depredación (×2,6) y las señales (×3,2) sostienen más novedad tardía absoluta (replicado con 6 semillas) [nota del 23-12: efectos pendientes de revisión, ver `apertura.md`]. Con 5.000 épocas, T5/E 0,06–0,10 y decae sin meseta.
 - **Modelo sombra (parte 6):** al bifurcar en la época 5.000 y quitar la selección, la novedad es 13–22 veces mayor. La medida sí ve novedad cuando la hay, y la selección poda.
 - **Parte 8 (`geno_medida.py`, exploratoria):** el cambio genético apenas decae y con selección es mayor que sin ella, pero no separa adaptación de deriva.
 - **Partes 9–11:** E está en el tope (32,0) en casi todos los mundos; en esos casos el denominador está censurado.
