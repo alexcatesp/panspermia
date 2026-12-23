@@ -64,3 +64,9 @@ Criterio: una idea biológica (veneno, cambio ambiental, depredación) no se des
 **Apertura parte 10 (comida escasa):** **negativo por la regla** (06-12): la selección vuelve a llenar el tope de nacimientos (manipulación 0/3); T/E 0,09 · 0,13 · 1,00 (s32 en el tope de la medida). Hallazgo aparte: ventaja real de s30 en la mancha lejana.
 
 **Apertura parte 11 (sin tope de nacimientos, 256 por paso):** **negativo por la regla con la manipulación cumplida** (09-12): la comida por cabeza frena la reproducción (3/3), pero T/E 0,13 · 0,08 · 0,41 y más novedad que el padre en 1/3 pares. El tope del motor no era el obstáculo; no reabrir salvo que otro cambio vuelva a llenarlo.
+
+**Medida de apertura entre mundos con canales distintos (23-12):** **descartada.** La novedad absoluta de una población quieta sube 28 veces de 6 a 11 dimensiones activas. Comparar solo mundos con los mismos canales, o usar las 6 dimensiones comunes con la muestra de cada época.
+
+**Nube quieta calibrada con las σ y correlaciones de cada mundo (23-12):** **descartada** antes de usar datos reales: con ~2.000 individuos no reproduce la cola que cuenta la medida (cópula 0,10–1,35; interpolación 2,2–13). Reabrir solo con las muestras por época.
+
+**D3, test de orden en `ap11-sin-tope` (23-12):** en estudio, lista para ejecutar (`scripts/escalera/medida_corregida.sh`, CPU). No distingue sitios nuevos de una deriva que vuelve.

@@ -317,3 +317,64 @@ T/E se calcula igual que en los mundos: T en 1.501–2.000, E en 101–300. **v\
 4. **F, descriptiva:** fracción de la época 2.000 a ≥ 0,15 (15 vecinos, 6 dimensiones comunes, 256 individuos) de la población de la 1.000, menos la misma fracción frente a otra parte de la propia 2.000. Con y sin `repro_age` (censurada). Una foto de dos instantes: no decide nada.
 5. **D1 con 6, 7, 8 y 11 dimensiones** (σ 0,05; tope 32; 5 semillas), y nube quieta de una sola moda también en 12: cuánto cambia T/E por construcción y si C falla por alternar. Descriptivo. No reabre los veredictos de «sin apertura» por sí solo.
 6. Antes de leer checkpoints, `canales` comprueba que las columnas que varían son las previstas. `extrae` solo guarda un checkpoint si las medias de sus descriptores coinciden con `stats` (tolerancia 10⁻⁶).
+
+### Resultado de la corrección (23-12-2026, 01:12; prerregistro en `e407eda`)
+
+Salida en `runs/fase1d/_medida_corregida_regla.txt`; datos en `_medida_geom.jsonl` (60 nubes), `_medida_dims.jsonl` (145 procesos) y `_medida_valida2.jsonl` (436 controles). `canales`: las dimensiones activas son las previstas en los 24 mundos.
+
+**1. Los dos efectos: SIN DECIDIR.** Faltan las muestras por época, que no se guardaron.
+
+**2. G, ¿basta la geometría?** T de una nube quieta (mediana de 5 semillas):
+
+| σ | 6 dim. | 7 dim. | 8 dim. |
+|---|---|---|---|
+| 0,05 | 0,10 | 0,18 | 0,37 |
+| 0,06 | 0,18 | 0,41 | 1,00 |
+| 0,07 | 0,35 | 0,93 | 2,35 |
+| 0,08 | 0,65 | 1,82 | 4,93 |
+
+Con la σ que iguala ap2-salto (0,0753):
+
+| Efecto | Previsto sin evolución | Observado | Parte explicada | Regla |
+|---|---|---|---|---|
+| Depredación (6 → 7) | ×2,73 | ×2,61 | 1,04 | **La geometría basta** |
+| Señales (7 → 8) | ×2,62 | ×3,18 | 0,83 | **Intermedio** |
+
+- El ×2,6 de la depredación **deja de ser evidencia** de que sostenga más novedad: una población quieta con una dimensión más da lo mismo. No demuestra que el efecto sea falso.
+- En las señales, la geometría da la mayor parte, pero no toda.
+- **Incertidumbre (añadido, no prerregistrado; `medida_geom_incertidumbre.py`):** remuestreando también los mundos, los percentiles 5–95 de la parte explicada son 0,68–2,26 en depredación y 0,56–1,05 en señales. La categoría «basta» sale en el 66 % de los remuestreos: es un resultado justo en el borde. «No basta» sale en el 1 % en ambos.
+- Límite: la σ es la que haría falta si la nube fuera isótropa y gaussiana; la real no se ha podido leer.
+
+**3. D3: SIN EJECUTAR.** Exige leer checkpoints con orbax en WSL y esta sesión no tiene permiso. Queda lista: `scripts/escalera/medida_corregida.sh` (extracción, F, D3 y regla; solo CPU). `extrae` no se ha probado con un checkpoint real; sí se ha comprobado que los nombres de los campos existen en los metadatos.
+
+**4. F: SIN EJECUTAR**, por lo mismo.
+
+**5. D1 por dimensiones activas** (σ 0,05; tope 32; mediana de T/E, y T entre paréntesis):
+
+| Proceso | 6 | 7 | 8 | 11 | 12 |
+|---|---|---|---|---|---|
+| Nube quieta | 0,19 (0,10) | 0,14 (0,18) | 0,15 (0,37) | 0,17 (2,81) | 0,17 (5,36) |
+| C, alterna entre 4 modas | 0,15 (0,25) | 0,16 (0,52) | 0,17 (1,04) | 0,24 (7,70) | 0,54 (17,4; D1) |
+| B, convergente | 0,19 | 0,13 | 0,14 | 0,14 | 0,20 (D1) |
+| Paso 0,002 | 0,23 | 0,17 | 0,23 | 0,26 | 0,23 (D1) |
+| Paso 0,005 | 0,40 | 0,29 | 0,45 | 0,50 | 0,43 (D1) |
+| Paso 0,01 | 0,72 | 0,50 | 0,77 | 0,77 | 0,88 (D1) |
+| Paso 0,02 | 0,60 | 0,72 | 0,81 | 0,85 | 1,00 (D1) |
+
+- **La novedad absoluta (T) depende muchísimo de las dimensiones:** una nube quieta da 28 veces más con 11 que con 6. Ninguna comparación de T entre mundos con canales distintos vale.
+- **T/E apenas depende de ellas** en lo quieto (0,14–0,19). Para el paso 0,01, T/E ≥ 0,5 en 5/5 con 6, 8 y 11 dimensiones y 3/5 con 7. El umbral es algo más duro en `ap3-ataque`.
+- **El fallo de C no aparece en los mundos reales:** con 6–11 dimensiones, C da 0,15–0,24. Solo llega a 0,54 con 12, que ningún mundo de la serie comparada tiene activas. Y es por las modas, no por ser una nube quieta (0,17 con 12).
+- **T/E ≤ 0,28 es lo que da tanto una población quieta como una que se mueve despacio** (paso ≤ 0,002). «Sin apertura por la regla» se mantiene; «los mundos están parados» no se puede afirmar.
+
+**Qué queda en pie y qué no**
+
+| Afirmación | Estado |
+|---|---|
+| Sin apertura por la regla T/E ≥ 0,5 (partes 1–11) | Se mantiene, con una medida que no ve movimientos lentos |
+| Depredación ×2,6 | Sin decidir; el dato original ya no la apoya |
+| Señales ×3,2 | Sin decidir; la geometría explica la mayor parte |
+| Orden de novedad entre mundos con canales distintos | No se sostiene con esta medida |
+| Sombra neutral (parte 6) y partes 2, 9, 10 y 11 frente a su padre | No les afecta el número de dimensiones: comparan mundos con los mismos canales |
+| `ap6-quimica` no sostiene más novedad que ap4 (parte 7b) | Se mantiene el «no»: ni con 3 dimensiones más a favor pasó la regla |
+
+**Propuesta (lo decide el responsable), no lanzada.** Repetir `ap2-salto`, `ap3-ataque` y `ap4-ataque-senal` (s30–s35, 18 mundos × 2.000 épocas), volcando la muestra de 512 descriptores de cada época. La primera vez tardaron 72,0 h de GPU (suma de `seconds`). Es determinista: si `novelty_added` y `desc_*` coinciden con lo guardado, son los mismos mundos. Unos 49 MB por mundo. Sirve para calcular T6 y decidir los dos efectos con la regla ya fijada. Solo la depredación (12 mundos) serían ~45 h. Antes conviene ejecutar D3, que no necesita GPU.

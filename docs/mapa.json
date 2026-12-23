@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23 00:20",
+ "actualizado": "2026-12-23 01:15",
  "nota": "Árbol de posibilidades del proyecto para el panel local (python -m panspermia.panel). Se mantiene a mano con cada experimento, resultado o decisión, como la bitácora. Cada nodo cuelga de 'padre'. resultado: positivo (✓) | indicio (◐) | negativo (✗) | descartado (✗, error de diseño o de medida) | no concluyente (~) | aparcado (⏸) | null si aún no hay. estado: hecho | en curso | pendiente | decision | auto (lo calcula el panel a partir de 'cola' o 'jsonl'). 'anade': qué añade la rama respecto a su padre (escalera de complejidad: idealmente una sola cosa por paso). 'camino_principal': de lo más sencillo a lo más complejo. 'salto': true si la rama añadió varias cosas a la vez (difícil saber cuál causó el efecto). 'corto': nombre bajo el nodo en el dibujo del árbol.",
  "arbol": [
   {
@@ -1252,7 +1252,7 @@
    "estado": "hecho",
    "resultado": "no concluyente",
    "anade": "a P4-salto64, depredación (attack_on=1): una presión que cambia porque cambian los propios bichos",
-   "texto": "EFECTO PENDIENTE DE REVISIÓN (23-12-2026): la medida sube sola con las dimensiones activas (6 sin ataque, 7 con ataque). 19–20-11-2026, ap3-ataque × semillas 30–32 × 2.000 épocas. Sin apertura por la regla (T/E 0,13–0,28 < 0,5), pero la novedad tardía es ≈ 3× la del mundo sin ataque (1,2–1,4 frente a 0,5) y > 2·P0 en 3/3. Réplica (6 semillas, 20-11): efecto confirmado, T 0,68–1,40 en 6/6 (mediana 1,27 frente a 0,49 sin ataque), pero T/E ≤ 0,28: sin apertura. Falta modelo sombra para saber si es adaptativo o saturación del archivo.",
+   "texto": "EFECTO SIN DECIDIR (23-12-2026): la medida sube sola con las dimensiones activas (6 sin ataque, 7 con ataque); una población quieta ya da ×2,73, frente al ×2,61 observado. 19–20-11-2026, ap3-ataque × semillas 30–32 × 2.000 épocas. Sin apertura por la regla (T/E 0,13–0,28 < 0,5), pero la novedad tardía es ≈ 3× la del mundo sin ataque (1,2–1,4 frente a 0,5) y > 2·P0 en 3/3. Réplica (6 semillas, 20-11): efecto confirmado, T 0,68–1,40 en 6/6 (mediana 1,27 frente a 0,49 sin ataque), pero T/E ≤ 0,28: sin apertura. Falta modelo sombra para saber si es adaptativo o saturación del archivo.",
    "ref": "docs/escalera/apertura.md",
    "recurso": "GPU",
    "principal": true,
@@ -1267,7 +1267,7 @@
    "estado": "hecho",
    "resultado": "no concluyente",
    "anade": "a la depredación, señales entre bichos (signal_on=1): un canal de coevolución más",
-   "texto": "EFECTO PENDIENTE DE REVISIÓN (23-12-2026): la medida sube sola con las dimensiones activas (7 con ataque, 8 con señales). 20–21-11-2026, ap4-ataque-senal × semillas 30–32 × 2.000 épocas. Sin apertura (T/E 0,13–0,25 < 0,5), pero la novedad tardía sube a mediana 3,89 (×3,1 sobre depredación sola, 3/3). Réplica (22-11, 6 semillas): confirmado, mediana T 4,07 en 6/6 (×3,2), T/E ≤ 0,25: sin apertura. A 5.000 épocas (3 semillas, 24-11): T5/E 0,06–0,10 (sin apertura en 3/3), T5/T 0,35–0,59: decae sin meseta en 2/3. Modelo sombra neutral (bifurcación en la época 5000, 6 mundos × 500 épocas) terminado el 25-11 (07:01): R/S 0,05–0,08 en 3/3, deriva o saturación; la sombra sin selección da 13–22 veces más novedad que el mundo real (la selección la poda). Siguientes (25-11): mundo rico ap6-rico (química + algas tóxicas) lanzado; medida genética exploratoria: el cambio genético apenas decae y con selección es mayor que sin ella (no separa adaptación de deriva neutral). Resultado de la parte 7 (analizado el 02-12): ap6-rico se extinguió en 3/3 (algas tóxicas); ap6-quimica (3 × 2.000 épocas, terminado el 27-11) sin apertura, T/E 0,17–0,36, y no sostiene más novedad según la regla (×1,38 de mediana, pero 2/3 pares).",
+   "texto": "EFECTO SIN DECIDIR (23-12-2026): la medida sube sola con las dimensiones activas (7 con ataque, 8 con señales); una población quieta ya da ×2,62, frente al ×3,18 observado. 20–21-11-2026, ap4-ataque-senal × semillas 30–32 × 2.000 épocas. Sin apertura (T/E 0,13–0,25 < 0,5), pero la novedad tardía sube a mediana 3,89 (×3,1 sobre depredación sola, 3/3). Réplica (22-11, 6 semillas): confirmado, mediana T 4,07 en 6/6 (×3,2), T/E ≤ 0,25: sin apertura. A 5.000 épocas (3 semillas, 24-11): T5/E 0,06–0,10 (sin apertura en 3/3), T5/T 0,35–0,59: decae sin meseta en 2/3. Modelo sombra neutral (bifurcación en la época 5000, 6 mundos × 500 épocas) terminado el 25-11 (07:01): R/S 0,05–0,08 en 3/3, deriva o saturación; la sombra sin selección da 13–22 veces más novedad que el mundo real (la selección la poda). Siguientes (25-11): mundo rico ap6-rico (química + algas tóxicas) lanzado; medida genética exploratoria: el cambio genético apenas decae y con selección es mayor que sin ella (no separa adaptación de deriva neutral). Resultado de la parte 7 (analizado el 02-12): ap6-rico se extinguió en 3/3 (algas tóxicas); ap6-quimica (3 × 2.000 épocas, terminado el 27-11) sin apertura, T/E 0,17–0,36, y no sostiene más novedad según la regla (×1,38 de mediana, pero 2/3 pares).",
    "ref": "docs/escalera/apertura.md",
    "recurso": "GPU",
    "principal": true,
@@ -1317,6 +1317,19 @@
    "principal": true,
    "cola": "apertura11cal.json",
    "condicion": "ap11-sin-tope"
+  },
+  {
+   "id": "medida",
+   "padre": "apertura11",
+   "titulo": "Arreglar la medida de apertura",
+   "corto": "¿y la regla de medir?",
+   "estado": "hecho",
+   "resultado": "no concluyente",
+   "anade": "nada al mundo: comprueba y corrige la medida de novedad",
+   "texto": "D1 (cerrado el 23-12-2026): no concluyente; la medida ve la apertura, pero da novedad donde no la hay. La novedad absoluta de una población quieta sube 28 veces de 6 a 11 dimensiones activas, así que no se pueden comparar mundos con canales distintos. Depredación (×2,6) y señales (×3,2): sin decidir. Se mantiene que no hay apertura por la regla T/E ≥ 0,5. Pendiente: D3 (test de orden en ap11-sin-tope, CPU, lista) y, si el responsable quiere, repetir 18 mundos guardando la muestra de cada época (72 h de GPU).",
+   "ref": "docs/escalera/apertura.md",
+   "recurso": "CPU",
+   "principal": true
   },
   {
    "id": "trazas",
