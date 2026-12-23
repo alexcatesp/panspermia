@@ -343,11 +343,34 @@ Con la σ que iguala ap2-salto (0,0753):
 - El ×2,6 de la depredación **deja de ser evidencia** de que sostenga más novedad: una población quieta con una dimensión más da lo mismo. No demuestra que el efecto sea falso.
 - En las señales, la geometría da la mayor parte, pero no toda.
 - **Incertidumbre (añadido, no prerregistrado; `medida_geom_incertidumbre.py`):** remuestreando también los mundos, los percentiles 5–95 de la parte explicada son 0,68–2,26 en depredación y 0,56–1,05 en señales. La categoría «basta» sale en el 66 % de los remuestreos: es un resultado justo en el borde. «No basta» sale en el 1 % en ambos.
-- Límite: la σ es la que haría falta si la nube fuera isótropa y gaussiana; la real no se ha podido leer.
+- Límite: la σ es la que haría falta si la nube fuera isótropa y gaussiana; la real no entra en ninguna regla.
 
-**3. D3: SIN EJECUTAR.** Exige leer checkpoints con orbax en WSL y esta sesión no tiene permiso. Queda lista: `scripts/escalera/medida_corregida.sh` (extracción, F, D3 y regla; solo CPU). `extrae` no se ha probado con un checkpoint real; sí se ha comprobado que los nombres de los campos existen en los metadatos.
+**3. D3: NO SE DETECTA DESPLAZAMIENTO** (1 de 3; ejecutada el 23-12 a las 01:16 por el orquestador en WSL, `ef993cc` sin cambios, solo CPU; `_medida_d3.jsonl`, marca `medida_corregida_hecho`).
 
-**4. F: SIN EJECUTAR**, por lo mismo.
+| Mundo | Cociente L/nulo | p | Individuos por checkpoint | 6 comunes (descriptivo): cociente, p |
+|---|---|---|---|---|
+| s30 | 0,964 | 0,538 | 550 | 0,945, 0,855 |
+| s31 | 0,924 | 0,745 | 662 | 0,904, 0,847 |
+| s32 | 1,196 | 0,022 | 739 | 1,645, 0,001 |
+
+- **Extracción comprobada:** los 87 checkpoints previstos están, y las medias de los 12 descriptores coinciden con `stats` con diferencia 0,0 en los 87.
+- **«No se detecta» no es «está parado».** En el control con 11 dimensiones, el test detecta un paso de 0,002 en 14/20 y uno de 0,005 en 16/20. Con esa potencia (70 % y 80 % por mundo), tres mundos que se movieran así darían 1 positivo o menos el 22 % y el 10 % de las veces. El resultado va en contra de un desplazamiento común a los tres, pero no lo excluye. Además, la potencia sale de nubes sintéticas (σ 0,05, 600 individuos), no de estos mundos.
+- **s32 no es un hallazgo.** La regla pedía 3/3; si nada se moviera, saldría al menos un p ≤ 0,05 entre tres el 14 % de las veces. Y un positivo tampoco distingue sitios nuevos de una deriva que vuelve. Coincide con ser el mundo con mayor T/E de los tres (0,41): queda anotado, sin más.
+
+**4. F, descriptiva: no decide nada** (`_medida_efectos.jsonl`). Fracción de la población de la época 2.000 que está lejos de la de la 1.000, menos la que está lejos de sí misma:
+
+| Mundo | F, semillas 30–35 | Mediana | Mediana sin `repro_age` |
+|---|---|---|---|
+| ap2-salto | 0,016 · 0,320 · 0,082 · 0,109 · 0,082 · 0,711 | 0,096 | 0,102 |
+| ap3-ataque | 0,051 · 0,023 · 0,020 · 0,004 · 0,023 · 0,004 | 0,021 | 0,021 |
+| ap4-ataque-senal | 0,012 · 0,000 · 0,008 · 0,004 · −0,008 · 0,016 | 0,006 | 0,006 |
+| ap6-quimica (30–32) | −0,004 · 0,031 · 0,012 | 0,012 | 0,012 |
+
+En las dimensiones comunes, F no es mayor con depredación ni con señales; la mediana es menor. Pero es una foto de dos instantes, no una tasa de novedad: **no confirma ni descarta los efectos**, que siguen sin decidir por la regla 1.
+
+**Cierre del diagnóstico (regla de la parte 11).** D1 dio «no concluyente» y mandaba hacer D3 antes de usar la GPU. D3 está hecha, así que esa condición queda cumplida y el diagnóstico se cierra **como no concluyente**: D3 no cambia el veredicto de D1. No se cumple «la medida es ciega», y los negativos de las partes 1–11 no se reclasifican. Tampoco se cumple «los mundos se cierran de verdad», que exige una medida válida.
+
+**Qué se puede afirmar ya:** ningún mundo probado muestra apertura según la regla fijada, y en `ap11-sin-tope` no se detecta un desplazamiento sostenido hasta la época 2.000, pero con esta sensibilidad no se puede afirmar que la evolución se haya parado.
 
 **5. D1 por dimensiones activas** (σ 0,05; tope 32; mediana de T/E, y T entre paréntesis):
 
@@ -377,4 +400,24 @@ Con la σ que iguala ap2-salto (0,0753):
 | Sombra neutral (parte 6) y partes 2, 9, 10 y 11 frente a su padre | No les afecta el número de dimensiones: comparan mundos con los mismos canales |
 | `ap6-quimica` no sostiene más novedad que ap4 (parte 7b) | Se mantiene el «no»: ni con 3 dimensiones más a favor pasó la regla |
 
-**Propuesta (lo decide el responsable), no lanzada.** Repetir `ap2-salto`, `ap3-ataque` y `ap4-ataque-senal` (s30–s35, 18 mundos × 2.000 épocas), volcando la muestra de 512 descriptores de cada época. La primera vez tardaron 72,0 h de GPU (suma de `seconds`). Es determinista: si `novelty_added` y `desc_*` coinciden con lo guardado, son los mismos mundos. Unos 49 MB por mundo. Sirve para calcular T6 y decidir los dos efectos con la regla ya fijada. Solo la depredación (12 mundos) serían ~45 h. Antes conviene ejecutar D3, que no necesita GPU.
+**Propuesta (lo decide el responsable), no lanzada.** Repetir `ap2-salto`, `ap3-ataque` y `ap4-ataque-senal` (s30–s35, 18 mundos × 2.000 épocas), guardando la muestra de descriptores de cada época. Sirve para calcular T6 y decidir los dos efectos con la regla ya fijada. Es determinista: si `novelty_added` y `desc_*` coinciden con lo guardado, son los mismos mundos. La D3 que debía ir antes ya está hecha.
+
+*Tiempo de GPU (corregido el 23-12).* Las «72 h» y «~45 h» de la primera versión eran la suma de `seconds` de `stats` (72,0 y 45,5), que no incluye arrancar, compilar ni guardar. El reloj completo de cada mundo (`hours` de `result.json`) da más, y es la cifra que vale:
+
+| Mundos | Suma de épocas | Reloj completo |
+|---|---|---|
+| ap2-salto (6) | 22,6 h | 23,4 h |
+| ap3-ataque (6) | 22,9 h | 23,7 h |
+| ap4-ataque-senal (6) | 26,5 h | 27,3 h |
+| **Los 18** | **72,0 h** | **74,4 h** |
+| Solo depredación (ap2 y ap3) | 45,5 h | 47,1 h |
+| Solo señales (ap3 y ap4) | 49,4 h | 51,1 h |
+
+Es lo que tardaron la primera vez, un mundo detrás de otro. No incluye caídas de WSL ni esperas por la GPU.
+
+### Guardar la muestra de cada época en los mundos futuros (estimación, 23-12-2026; sin tocar `src/`)
+
+- **Cambio:** unas 10 líneas en `run.py`, más una prueba. La muestra ya existe en memoria (`sample`, la que recibe `NoveltyArchive`). Se acumula y se escribe comprimida cada 10 épocas, junto al checkpoint, en `descriptors/part_<época>.npz`, con el número de individuos por época (puede haber menos de 512). Al reanudar hay que borrar las partes posteriores al checkpoint, como ya se hace con `stats`. Va en `escalera-p4`, de donde salen estos mundos, y en `main`.
+- **Disco por mundo de 2.000 épocas**, medido con descriptores reales de 4 mundos: 27–32 MB comprimido en float64 (98 MB sin comprimir); 13–16 MB en float32 (49 MB). Conviene float64: es lo que usa el archivo de novedad, y permite rehacer `novelty_added` exacto. Los 18 mundos ocuparían unos 0,5 GB.
+- **Tiempo:** unos 2 s por mundo en comprimir; despreciable.
+- **¿Altera el resultado bit a bit? No debería:** la muestra es una copia en numpy, posterior a la época; no consume claves de `jax.random` ni toca el estado, y el sorteo de la muestra ya se hace hoy. Es una deducción de leer el código, **no está comprobado**. Al implementarlo habría que comparar el hash del estado con y sin el cambio (`scripts/escalera/bitwise_hash.py`).

@@ -2177,8 +2177,17 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 ### 01:12 (23-12) · Corrección de la medida: la geometría explica el ×2,6 de la depredación; los dos efectos quedan sin decidir
 - **G** (60 nubes quietas): con la σ que iguala ap2-salto (0,0753), una dimensión más da ×2,73 (observado en depredación ×2,61: **la geometría basta**) y la siguiente ×2,62 (observado en señales ×3,18, parte explicada 0,83: **intermedio**). Remuestreando mundos y nubes, «basta» sale en el 66 % en depredación: en el borde.
 - **Efectos: sin decidir.** La novedad en las 6 dimensiones comunes necesita la muestra de cada época, que no se guardó.
-- **D3 y F: sin ejecutar.** Sin permiso para WSL en esta sesión. Cadena lista: `scripts/escalera/medida_corregida.sh` (CPU).
+- **D3 y F: sin ejecutar** en ese momento [hechas a las 01:16, ver la entrada siguiente]. Sin permiso para WSL en esta sesión. Cadena lista: `scripts/escalera/medida_corregida.sh` (CPU).
 - **D1 por dimensiones** (145 procesos, `_medida_dims.jsonl`): T de una nube quieta sube 28 veces de 6 a 11 dimensiones; T/E casi no cambia (0,14–0,19). C solo llega a 0,5 con 12 dimensiones; con 6–11 da 0,15–0,24. Un paso ≤ 0,002 por época no se distingue de estar quieto.
 - **Conclusión.** Firme: T no es comparable entre mundos con canales distintos. Se mantiene «sin apertura por la regla», con la salvedad de que la medida no ve movimientos lentos. Sin decidir: depredación y señales.
-- **Propuesta para el responsable:** repetir los 18 mundos de ap2, ap3 y ap4 volcando la muestra por época (72 h de GPU; solo la depredación, ~45 h). No lanzada.
+- **Propuesta para el responsable:** repetir los 18 mundos de ap2, ap3 y ap4 volcando la muestra por época (72 h de GPU; solo la depredación, ~45 h) [corregido después: 74,4 y 47,1 h]. No lanzada.
 - **Pruebas:** `tests/test_medida_corregida.py`, 6 correctas y 1 omitida (compara con `metrics.descriptors`; necesita JAX). La suite completa no se ha pasado: necesita JAX, y no se ha tocado `src/`.
+
+### 01:16 (23-12) · D3 y F: no se detecta desplazamiento en `ap11-sin-tope`; se cierra el diagnóstico de la medida
+- **Qué:** `scripts/escalera/medida_corregida.sh` (`ef993cc`, sin cambios), ejecutado por el orquestador en WSL, WORKERS=4, solo CPU, código 0. Datos: `_medida_desc/` (87 ficheros), `_medida_d3.jsonl`, `_medida_efectos.jsonl`, `_medida_corregida_regla.txt`; marca `medida_corregida_hecho`.
+- **Extracción:** los 87 checkpoints coinciden con `stats` con diferencia 0,0 (recalculado aparte).
+- **D3:** s30 0,964 (p 0,538), s31 0,924 (p 0,745), s32 1,196 (p 0,022). 1 de 3: **no se detecta desplazamiento** por la regla. No equivale a «parado»: con la potencia del control (14/20 con paso 0,002 y 16/20 con 0,005), tres mundos en movimiento darían 1 positivo o menos el 22 % y el 10 % de las veces.
+- **F (descriptiva), medianas:** ap2 0,096; ap3 0,021; ap4 0,006; ap6 0,012. No decide nada. Depredación y señales siguen **sin decidir**.
+- **Cierre:** la condición de la parte 11 (D3 antes de usar la GPU) queda cumplida. El diagnóstico termina **no concluyente**; los negativos 1–11 no se reclasifican.
+- **Corrección de horas:** repetir los 18 mundos son 74,4 h de reloj, no 72 (que era la suma de épocas); solo la depredación, 47,1 h.
+- **Guardar la muestra por época en mundos futuros:** ~10 líneas en `run.py`, 27–32 MB por mundo, sin efecto esperado en el resultado (deducido, sin comprobar). Detalle en `apertura.md`.

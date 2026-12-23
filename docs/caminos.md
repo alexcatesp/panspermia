@@ -69,4 +69,4 @@ Criterio: una idea biológica (veneno, cambio ambiental, depredación) no se des
 
 **Nube quieta calibrada con las σ y correlaciones de cada mundo (23-12):** **descartada** antes de usar datos reales: con ~2.000 individuos no reproduce la cola que cuenta la medida (cópula 0,10–1,35; interpolación 2,2–13). Reabrir solo con las muestras por época.
 
-**D3, test de orden en `ap11-sin-tope` (23-12):** en estudio, lista para ejecutar (`scripts/escalera/medida_corregida.sh`, CPU). No distingue sitios nuevos de una deriva que vuelve.
+**D3, test de orden en `ap11-sin-tope` (23-12):** **hecha: no se detecta desplazamiento** (1 de 3 mundos; p 0,538 · 0,745 · 0,022). No significa que estén parados: la potencia es del 70–80 % por mundo. No distingue sitios nuevos de una deriva que vuelve. Reabrir con más semillas o con las muestras por época.

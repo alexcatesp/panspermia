@@ -1,5 +1,5 @@
 {
- "actualizado": "2026-12-23 01:15",
+ "actualizado": "2026-12-23 01:20",
  "nota": "Árbol de posibilidades del proyecto para el panel local (python -m panspermia.panel). Se mantiene a mano con cada experimento, resultado o decisión, como la bitácora. Cada nodo cuelga de 'padre'. resultado: positivo (✓) | indicio (◐) | negativo (✗) | descartado (✗, error de diseño o de medida) | no concluyente (~) | aparcado (⏸) | null si aún no hay. estado: hecho | en curso | pendiente | decision | auto (lo calcula el panel a partir de 'cola' o 'jsonl'). 'anade': qué añade la rama respecto a su padre (escalera de complejidad: idealmente una sola cosa por paso). 'camino_principal': de lo más sencillo a lo más complejo. 'salto': true si la rama añadió varias cosas a la vez (difícil saber cuál causó el efecto). 'corto': nombre bajo el nodo en el dibujo del árbol.",
  "arbol": [
   {
@@ -1326,7 +1326,7 @@
    "estado": "hecho",
    "resultado": "no concluyente",
    "anade": "nada al mundo: comprueba y corrige la medida de novedad",
-   "texto": "D1 (cerrado el 23-12-2026): no concluyente; la medida ve la apertura, pero da novedad donde no la hay. La novedad absoluta de una población quieta sube 28 veces de 6 a 11 dimensiones activas, así que no se pueden comparar mundos con canales distintos. Depredación (×2,6) y señales (×3,2): sin decidir. Se mantiene que no hay apertura por la regla T/E ≥ 0,5. Pendiente: D3 (test de orden en ap11-sin-tope, CPU, lista) y, si el responsable quiere, repetir 18 mundos guardando la muestra de cada época (72 h de GPU).",
+   "texto": "D1 (cerrado el 23-12-2026): no concluyente; la medida ve la apertura, pero da novedad donde no la hay. La novedad absoluta de una población quieta sube 28 veces de 6 a 11 dimensiones activas, así que no se pueden comparar mundos con canales distintos. Depredación (×2,6) y señales (×3,2): sin decidir. Se mantiene que no hay apertura por la regla T/E ≥ 0,5. D3 (test de orden en ap11-sin-tope): no se detecta desplazamiento (1 de 3), que no equivale a parado. Diagnóstico cerrado. Pendiente del responsable: repetir 18 mundos guardando la muestra de cada época (74 h de GPU; 47 h solo la depredación).",
    "ref": "docs/escalera/apertura.md",
    "recurso": "CPU",
    "principal": true
