@@ -2191,3 +2191,13 @@ Ronda 1 a las 07:29–07:30; ronda 2 y cierre a las 07:31 (`docs/escalera/panel/
 - **Cierre:** la condición de la parte 11 (D3 antes de usar la GPU) queda cumplida. El diagnóstico termina **no concluyente**; los negativos 1–11 no se reclasifican.
 - **Corrección de horas:** repetir los 18 mundos son 74,4 h de reloj, no 72 (que era la suma de épocas); solo la depredación, 47,1 h.
 - **Guardar la muestra por época en mundos futuros:** ~10 líneas en `run.py`, 27–32 MB por mundo, sin efecto esperado en el resultado (deducido, sin comprobar). Detalle en `apertura.md`.
+
+### 04:17 (23-12) · Muestra de cada época: escrita, pendiente de las pruebas con JAX (ADR-037)
+- **Responsable (23-12):** los mundos nuevos guardan siempre la muestra. Implementado en `escalera-p4` (`samples.py`, `run.py`, `config.SAVE_NOVELTY_SAMPLE`), sin commit. Sustrato 2.10.0, sin cambio.
+- **Comprobado en Windows:** las 5 pruebas de formato (numpy), correctas. Las otras 5 pasan con un simulador falso de numpy, que solo comprueba la lógica de `run.py`: no dice nada de JAX ni de orbax.
+- **Pendiente** [hecho, ver la entrada siguiente]: `scripts/pruebas_muestra.sh` de `panspermia-p4`, trozos 1–11, en WSL y solo CPU. Ningún mundo lanzado.
+
+### 04:43 (23-12) · Muestra de cada época: las pruebas con JAX pasan (ADR-037)
+- **Qué:** los 11 trozos de `scripts/pruebas_muestra.sh` (`escalera-p4`), ejecutados por el orquestador en WSL, solo CPU. **Los 11, código 0.** La hora es la de esta anotación.
+- **Duración:** el 1, 9 s; del 2 al 10, de 1,5 a 4,5 min con dos a cuatro a la vez; el 11, solo, 8,5 min.
+- **Conclusión:** en un mundo diminuto y en CPU, guardar la muestra no cambia nada bit a bit, `novelty_added` se rehace igual y un corte no pierde ni duplica épocas. Sin probar: la suite completa y la GPU. Ningún mundo lanzado.

@@ -264,6 +264,7 @@ Las métricas solo observan; ninguna realimenta la selección. La pregunta que d
 **Persistencia**:
 
 - Estadísticas: Parquet por época, consultable con DuckDB.
+- Muestra de descriptores de cada época (la que recibe el archivo de novedad), en `novelty_samples/` (ADR-037).
 - Checkpoints con Orbax cada 10 épocas; se conservan los 5 últimos y uno de cada 100.
 - Vídeo de 30 s cada 50 épocas.
 - Filogenia: el archivo SQLite del apartado anterior.

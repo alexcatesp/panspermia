@@ -417,6 +417,8 @@ Es lo que tardaron la primera vez, un mundo detrás de otro. No incluye caídas 
 
 ### Guardar la muestra de cada época en los mundos futuros (estimación, 23-12-2026; sin tocar `src/`)
 
+**Decidido que sí el 23-12 (ADR-037)** y hecho en `escalera-p4`; comprobado en CPU que no altera el resultado bit a bit. Los ficheros van en `novelty_samples/`, no en `descriptors/`. Lo que sigue es la estimación previa.
+
 - **Cambio:** unas 10 líneas en `run.py`, más una prueba. La muestra ya existe en memoria (`sample`, la que recibe `NoveltyArchive`). Se acumula y se escribe comprimida cada 10 épocas, junto al checkpoint, en `descriptors/part_<época>.npz`, con el número de individuos por época (puede haber menos de 512). Al reanudar hay que borrar las partes posteriores al checkpoint, como ya se hace con `stats`. Va en `escalera-p4`, de donde salen estos mundos, y en `main`.
 - **Disco por mundo de 2.000 épocas**, medido con descriptores reales de 4 mundos: 27–32 MB comprimido en float64 (98 MB sin comprimir); 13–16 MB en float32 (49 MB). Conviene float64: es lo que usa el archivo de novedad, y permite rehacer `novelty_added` exacto. Los 18 mundos ocuparían unos 0,5 GB.
 - **Tiempo:** unos 2 s por mundo en comprimir; despreciable.
