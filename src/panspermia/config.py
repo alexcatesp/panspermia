@@ -256,6 +256,10 @@ NOVELTY_K = 15
 NOVELTY_SAMPLE = 512         # descriptores por época para novedad y clustering
 NOVELTY_THRESHOLD = 0.15     # distancia k-NN mínima para entrar al archivo
 NOVELTY_MAX_ADD = 32         # altas máximas en el archivo por época
+# Guarda la muestra de cada época (samples.py, ADR-037). Solo observa: no cambia el estado, el azar ni
+# las estadísticas, así que SUBSTRATE_VERSION no cambia. No se puede sustituir desde la cola: los
+# mundos nuevos la guardan siempre. Apagarla es solo para las pruebas.
+SAVE_NOVELTY_SAMPLE = True
 CLUSTER_K_RANGE = (2, 6)
 SILHOUETTE_GROUPS = 0.3      # criterio de aceptación de la fase 1
 ACTIVITY_THRESHOLD = 100.0   # Bedau-Packard: agentes·época acumulados para "actividad nueva"

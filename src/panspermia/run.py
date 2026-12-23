@@ -6,7 +6,8 @@ de Bedau-Packard. Además:
 - cada FROZEN_PLASTICITY_TEST_EVERY épocas, prueba emparejada con plasticidad congelada;
 - cada VIDEO_EVERY épocas, graba la época para el visor (`recordings/`);
 - cada CAPABILITY_TEST_EVERY épocas, batería de capacidad; si supera un umbral, PAUSA (ADR-007);
-- cada CHECKPOINT_EVERY épocas, checkpoint Orbax (+ archivo de novedad y actividad).
+- cada CHECKPOINT_EVERY épocas, checkpoint Orbax (+ archivo de novedad y actividad) y, justo antes,
+  las muestras de descriptores de esas épocas (`novelty_samples/`, ver `samples.py`).
 
 Uso:
     python -m panspermia.run --seed 0 --epochs 100 --out runs/s0
@@ -35,7 +36,7 @@ import orbax.checkpoint as ocp
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from . import capability, island, metrics, record
+from . import capability, island, metrics, record, samples
 from . import config as C
 
 PAUSE_FILE = "CAPABILITY_PAUSE.json"
@@ -78,6 +79,15 @@ def _thresholds(out: Path) -> dict[str, float]:
 
 def _clean(d: dict) -> dict:
     return {k: (v.item() if isinstance(v, np.generic) else v) for k, v in d.items()}
+
+
+def _sample_meta(state: island.IslandState) -> dict:
+    """Lo necesario para interpretar las muestras sin el código ni run.json: nombres de las
+    dimensiones, parámetros de la medida y del entorno efectivo (canales encendidos)."""
+    env = {k: np.asarray(v).item() for k, v in vars(state.env).items() if np.ndim(v) == 0}
+    return {"descriptor_names": list(metrics.DESCRIPTOR_NAMES), "substrate_version": C.SUBSTRATE_VERSION,
+            "novelty": {"k": C.NOVELTY_K, "sample": C.NOVELTY_SAMPLE, "threshold": C.NOVELTY_THRESHOLD,
+                        "max_add": C.NOVELTY_MAX_ADD}, "env": env}
 
 
 def capability_adults(state: island.IslandState) -> int:
@@ -126,11 +136,17 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
                 f.unlink()
         if verbose:
             print(f"reanudando desde la época {start}")
+    sample_log = None
+    if C.SAVE_NOVELTY_SAMPLE:  # solo observa: copia lo que ya recibe el archivo de novedad
+        sample_log = samples.SampleLog(out, _sample_meta(state))
+        first = sample_log.resume(start)
+        if start and first != 1:  # mundo empezado sin este registro, o bifurcado
+            print(f"aviso: hay muestras de novedad solo desde la época {first or start + 1}", flush=True)
     meta = {
         "substrate_version": C.SUBSTRATE_VERSION, "seed": seed, "node_id": node_id.hex(),
         "n_max": n_max, "n_init": n_init, "epoch_steps": C.EPOCH_STEPS, "reinject": reinject,
         "world_l": C.WORLD_L, "jax": jax.__version__, "device": str(jax.devices()[0]),
-        "capability_thresholds": thresholds,
+        "capability_thresholds": thresholds, "novelty_samples": C.SAVE_NOVELTY_SAMPLE,
         "plastic": plastic, "env_overrides": env_overrides or {}, "experiment": experiment or {},
     }
     (out / "run.json").write_text(json.dumps(meta, indent=2))
@@ -167,6 +183,8 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
         rng = np.random.default_rng([seed, e])
         sample = desc[rng.choice(len(desc), min(len(desc), C.NOVELTY_SAMPLE), replace=False)] \
             if len(desc) else desc
+        if sample_log:
+            sample_log.add(e, sample, desc)
         row.update(archive.update(sample))
         row.update(metrics.behavior_groups(sample, seed * 1_000_003 + e))
         row.update(activity.update(view["clade"], view["alive"]))
@@ -221,6 +239,8 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
                   f"silueta {row['groups_silhouette']:.2f} (k={row['groups_k']}){extra}", flush=True)
 
         if e % C.CHECKPOINT_EVERY == 0 or paused or stopped_extinct:
+            if sample_log:  # antes que el checkpoint: si se corta entre medias, no falta ninguna época
+                sample_log.flush()
             _flush(rows, all_rows, stats_dir)
             # vía host: tras un restore, la ruta de Orbax por memoria fija (pinned) se agota en
             # WSL2 con N = 4096 (RESOURCE_EXHAUSTED en el primer guardado); device_get es exacto
@@ -238,6 +258,8 @@ def run(seed: int, epochs: int, out: Path, node_id: bytes, n_max: int, n_init: i
                 print(f"PARADA: {C.EXTINCT_STOP_EPOCHS} épocas seguidas extinta (la reinyección no prende)",
                       flush=True)
             break
+    if sample_log:
+        sample_log.flush()
     _flush(rows, all_rows, stats_dir)
     mngr.wait_until_finished()
     mngr.close()
